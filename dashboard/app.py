@@ -216,8 +216,110 @@ st.markdown(f"""
         border: 1px solid {COLORS['border']};
         border-radius: 6px;
     }}
+
+    /* ── Sidebar Toggle — Sleek Circular Chevron ────────── */
+    /* Target via parent containers that DO have data-testid */
+    [data-testid="stSidebarCollapse"] button,
+    [data-testid="stSidebarCollapsedControl"] button,
+    [data-testid="collapsedControl"] button {{
+        background: rgba(0, 240, 255, 0.06) !important;
+        border: 1px solid rgba(0, 240, 255, 0.15) !important;
+        border-radius: 50% !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        max-width: 32px !important;
+        max-height: 32px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        transition: all 0.3s ease !important;
+        backdrop-filter: blur(8px);
+        position: relative !important;
+        font-size: 0 !important;
+        color: transparent !important;
+    }}
+    [data-testid="stSidebarCollapse"] button:hover,
+    [data-testid="stSidebarCollapsedControl"] button:hover,
+    [data-testid="collapsedControl"] button:hover {{
+        background: rgba(0, 240, 255, 0.15) !important;
+        border-color: {COLORS['accent']} !important;
+        box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+        transform: scale(1.1);
+    }}
+    /* Hide ALL content inside toggle buttons */
+    [data-testid="stSidebarCollapse"] button span,
+    [data-testid="stSidebarCollapsedControl"] button span,
+    [data-testid="collapsedControl"] button span {{
+        font-size: 0 !important;
+        color: transparent !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        position: absolute !important;
+    }}
+
+    /* Collapse chevron (sidebar open → click to close) */
+    [data-testid="stSidebarCollapse"] button::after {{
+        content: '‹';
+        font-size: 20px !important;
+        font-weight: 300;
+        color: {COLORS['accent']} !important;
+        font-family: 'Inter', sans-serif !important;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-indent: 0 !important;
+        line-height: 1 !important;
+        display: block !important;
+        visibility: visible !important;
+    }}
+
+    /* Expand chevron (sidebar closed → click to open) */
+    [data-testid="stSidebarCollapsedControl"] button::after,
+    [data-testid="collapsedControl"] button::after {{
+        content: '›';
+        font-size: 20px !important;
+        font-weight: 300;
+        color: {COLORS['accent']} !important;
+        font-family: 'Inter', sans-serif !important;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-indent: 0 !important;
+        line-height: 1 !important;
+        display: block !important;
+        visibility: visible !important;
+    }}
 </style>
 """, unsafe_allow_html=True)
+
+# JavaScript to replace the sidebar toggle icons (runs via st.components.v1.html)
+import streamlit.components.v1 as components
+components.html("""
+<script>
+function replaceSidebarIcons() {
+    var doc = window.parent.document;
+    doc.querySelectorAll('span').forEach(function(span) {
+        var text = span.textContent.trim();
+        if (text === 'keyboard_double_arrow_left') {
+            span.innerHTML = '‹';
+            span.style.cssText = 'font-size:18px !important; font-family:Inter,sans-serif !important; color:#00F0FF !important; font-weight:300 !important; visibility:visible !important; display:inline !important;';
+        }
+        if (text === 'keyboard_double_arrow_right') {
+            span.innerHTML = '›';
+            span.style.cssText = 'font-size:18px !important; font-family:Inter,sans-serif !important; color:#00F0FF !important; font-weight:300 !important; visibility:visible !important; display:inline !important;';
+        }
+    });
+}
+replaceSidebarIcons();
+var observer = new MutationObserver(function() { replaceSidebarIcons(); });
+observer.observe(window.parent.document.body, {childList: true, subtree: true});
+</script>
+""", height=0)
 
 
 # ═══════════════════════════════════════════════════════════════
