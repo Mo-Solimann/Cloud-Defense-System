@@ -1,0 +1,113 @@
+{
+    "sovereignty_context": {
+        "country": "Egypt",
+        "country_code": "EG",
+        "regulatory_body": "National Cybersecurity Authority (NCA)",
+        "data_protection_law": "Egyptian Personal Data Protection Law No. 151/2020"
+    },
+    "allowed_regions": [
+        "eg-cairo-1",
+        "eg-cairo-2"
+    ],
+    "geo_fencing_rules": {
+        "enforce_region_lock": true,
+        "allowed_countries": ["EG"],
+        "blocked_regions": [
+            "us-east-1", "us-west-2", "eu-west-1", "eu-central-1",
+            "ap-southeast-1", "ap-northeast-1", "sa-east-1",
+            "me-south-1", "af-south-1"
+        ],
+        "alert_on_cross_border": true
+    },
+    "data_residency": {
+        "require_local_storage": true,
+        "allow_cross_border_transfer": false,
+        "encryption_required_at_rest": true,
+        "encryption_required_in_transit": true,
+        "minimum_encryption_standard": "AES-256"
+    },
+    "classification_levels": {
+        "UNCLASSIFIED": {
+            "level": 0,
+            "cross_border_allowed": true,
+            "encryption_required": false
+        },
+        "RESTRICTED": {
+            "level": 1,
+            "cross_border_allowed": false,
+            "encryption_required": true
+        },
+        "CONFIDENTIAL": {
+            "level": 2,
+            "cross_border_allowed": false,
+            "encryption_required": true
+        },
+        "SECRET": {
+            "level": 3,
+            "cross_border_allowed": false,
+            "encryption_required": true
+        },
+        "TOP_SECRET": {
+            "level": 4,
+            "cross_border_allowed": false,
+            "encryption_required": true
+        }
+    },
+    "audit_requirements": {
+        "log_retention_days": 365,
+        "immutable_logs": true,
+        "real_time_alerting": true,
+        "compliance_report_frequency": "weekly"
+    },
+    "asset_criticality": {
+        "government": {
+            "sensitivity": 3.0,
+            "classification": "SECRET",
+            "region_strict": true
+        },
+        "military": {
+            "sensitivity": 3.0,
+            "classification": "TOP_SECRET",
+            "region_strict": true
+        },
+        "energy": {
+            "sensitivity": 2.5,
+            "classification": "CONFIDENTIAL",
+            "region_strict": true
+        },
+        "healthcare": {
+            "sensitivity": 2.0,
+            "classification": "CONFIDENTIAL",
+            "region_strict": true
+        },
+        "financial": {
+            "sensitivity": 2.0,
+            "classification": "CONFIDENTIAL",
+            "region_strict": true
+        },
+        "telecom": {
+            "sensitivity": 1.5,
+            "classification": "RESTRICTED",
+            "region_strict": false
+        },
+        "education": {
+            "sensitivity": 1.0,
+            "classification": "UNCLASSIFIED",
+            "region_strict": false
+        },
+        "commercial": {
+            "sensitivity": 1.0,
+            "classification": "UNCLASSIFIED",
+            "region_strict": false
+        }
+    },
+    "egyptian_ip_ranges": [
+        "41.33.0.0/16",
+        "41.44.0.0/16",
+        "196.219.0.0/16",
+        "41.65.0.0/16",
+        "41.72.0.0/16",
+        "41.128.0.0/16",
+        "156.192.0.0/16"
+    ]
+}

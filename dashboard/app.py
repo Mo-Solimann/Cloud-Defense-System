@@ -1,0 +1,917 @@
+"""
+Module 8: Military-Grade SOC Intelligence Dashboard
+AI Cloud Defense System — Egyptian CNI Command Center
+
+Dark-themed intelligence dashboard styled like a national
+cyber command center. Uses Streamlit with custom CSS for
+tactical military-grade aesthetics.
+
+Sections:
+1. Live Threat Feed
+2. AI Anomaly Graph
+3. Risk Score Heatmap
+4. Misconfiguration Panel
+5. Sovereignty Violations Monitor
+6. Export Forensic Report
+7. Incident Timeline View
+8. ML Model Performance
+"""
+import sys
+import json
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from pathlib import Path
+from datetime import datetime
+
+import streamlit as st
+
+# Setup path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.settings import DASHBOARD_TITLE, DASHBOARD_PAGE_ICON, COLORS, REPORTS_DIR, PROCESSED_DATA_DIR
+
+# ─── Page Configuration ─────────────────────────────────────────
+st.set_page_config(
+    page_title="AI Cloud Defense — SOC",
+    page_icon=DASHBOARD_PAGE_ICON,
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# ═══════════════════════════════════════════════════════════════
+# CUSTOM CSS — Military-Grade SOC Theme
+# ═══════════════════════════════════════════════════════════════
+st.markdown(f"""
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    /* ── Base Theme ─────────────────────────────────── */
+    .main {{ background-color: {COLORS['bg_primary']}; }}
+    .stApp {{ background-color: {COLORS['bg_primary']}; }}
+    section[data-testid="stSidebar"] {{ background-color: #080C10; border-right: 1px solid {COLORS['border']}; }}
+    header[data-testid="stHeader"] {{ background-color: {COLORS['bg_primary']}; }}
+
+    /* ── Grid Overlay Effect ────────────────────────── */
+    .main::before {{
+        content: '';
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image:
+            linear-gradient(rgba(0,240,255,0.015) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,240,255,0.015) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+        z-index: 0;
+    }}
+
+    /* ── Typography ─────────────────────────────────── */
+    .main, .stMarkdown, .stText, p, span, label {{
+        color: {COLORS['text_primary']} !important;
+        font-family: 'Inter', sans-serif !important;
+    }}
+    h1, h2, h3, h4, h5, h6 {{
+        color: {COLORS['accent']} !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        letter-spacing: 1px;
+    }}
+    h1 {{ font-size: 1.8rem !important; text-transform: uppercase; }}
+
+    /* ── Metric Cards ──────────────────────────────── */
+    div[data-testid="stMetric"] {{
+        background: linear-gradient(135deg, {COLORS['bg_panel']} 0%, #1a2030 100%);
+        border: 1px solid {COLORS['border']};
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+    }}
+    div[data-testid="stMetricValue"] {{
+        font-size: 2rem !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        color: {COLORS['accent']} !important;
+    }}
+    div[data-testid="stMetricLabel"] {{
+        font-size: 0.75rem !important;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: {COLORS['text_secondary']} !important;
+    }}
+    div[data-testid="stMetricDelta"] {{
+        font-family: 'JetBrains Mono', monospace !important;
+    }}
+
+    /* ── Sidebar ────────────────────────────────────── */
+    section[data-testid="stSidebar"] .stMarkdown p {{
+        color: {COLORS['text_secondary']} !important;
+        font-size: 0.85rem;
+    }}
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2 {{
+        color: {COLORS['accent']} !important;
+        font-size: 1rem !important;
+    }}
+
+    /* ── Tabs ────────────────────────────────────────── */
+    .stTabs [data-baseweb="tab-list"] {{
+        background: {COLORS['bg_panel']};
+        border-radius: 8px;
+        border: 1px solid {COLORS['border']};
+        padding: 4px;
+        gap: 2px;
+    }}
+    .stTabs [data-baseweb="tab"] {{
+        color: {COLORS['text_secondary']} !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 0.8rem !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 6px;
+    }}
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {{
+        background: rgba(0, 240, 255, 0.1) !important;
+        color: {COLORS['accent']} !important;
+        border-bottom: 2px solid {COLORS['accent']} !important;
+    }}
+
+    /* ── DataFrames ──────────────────────────────────── */
+    .stDataFrame, [data-testid="stDataFrame"] {{
+        background: {COLORS['bg_panel']} !important;
+        border: 1px solid {COLORS['border']} !important;
+        border-radius: 8px;
+    }}
+
+    /* ── Buttons ──────────────────────────────────────── */
+    .stButton > button {{
+        background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(0,240,255,0.05)) !important;
+        border: 1px solid {COLORS['accent']} !important;
+        color: {COLORS['accent']} !important;
+        font-family: 'JetBrains Mono', monospace !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }}
+    .stButton > button:hover {{
+        background: rgba(0,240,255,0.25) !important;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    }}
+
+    /* ── Selectbox / Input ────────────────────────────── */
+    .stSelectbox > div > div, .stTextInput > div > div > input {{
+        background-color: {COLORS['bg_panel']} !important;
+        border: 1px solid {COLORS['border']} !important;
+        color: {COLORS['text_primary']} !important;
+    }}
+
+    /* ── Alert Indicators (blinking) ──────────────────── */
+    @keyframes blink-critical {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.4; }}
+    }}
+    .critical-blink {{
+        animation: blink-critical 1.5s ease-in-out infinite;
+        color: {COLORS['critical']} !important;
+        font-weight: bold;
+    }}
+    .warning-pulse {{
+        animation: blink-critical 2s ease-in-out infinite;
+        color: {COLORS['warning']} !important;
+    }}
+
+    /* ── Terminal Feed ─────────────────────────────────── */
+    .terminal-feed {{
+        background: #060A0E;
+        border: 1px solid {COLORS['border']};
+        border-radius: 6px;
+        padding: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        line-height: 1.6;
+        max-height: 400px;
+        overflow-y: auto;
+        color: {COLORS['text_primary']};
+    }}
+    .terminal-feed .threat {{ color: {COLORS['critical']}; }}
+    .terminal-feed .warning {{ color: {COLORS['warning']}; }}
+    .terminal-feed .info {{ color: {COLORS['accent']}; }}
+    .terminal-feed .normal {{ color: #4A5568; }}
+
+    /* ── Classification Badge ──────────────────────────── */
+    .classification-banner {{
+        background: linear-gradient(90deg, rgba(255,0,60,0.2), rgba(255,0,60,0.05));
+        border: 1px solid {COLORS['critical']};
+        border-radius: 4px;
+        padding: 6px 16px;
+        text-align: center;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: {COLORS['critical']};
+    }}
+
+    /* ── Expander ─────────────────────────────────────── */
+    .streamlit-expanderHeader {{
+        background: {COLORS['bg_panel']} !important;
+        color: {COLORS['text_primary']} !important;
+        border: 1px solid {COLORS['border']};
+        border-radius: 6px;
+    }}
+</style>
+""", unsafe_allow_html=True)
+
+
+# ═══════════════════════════════════════════════════════════════
+# DATA LOADING
+# ═══════════════════════════════════════════════════════════════
+
+@st.cache_data
+def load_data():
+    """Load the final scored dataset."""
+    csv_path = PROCESSED_DATA_DIR / "final_scored_dataset.csv"
+    if csv_path.exists():
+        return pd.read_csv(csv_path)
+    # Fallback to processed logs
+    csv_path = PROCESSED_DATA_DIR / "processed_logs.csv"
+    if csv_path.exists():
+        return pd.read_csv(csv_path)
+    return pd.DataFrame()
+
+@st.cache_data
+def load_eval_report():
+    """Load evaluation report JSON."""
+    report_path = REPORTS_DIR / "evaluation_report.json"
+    if report_path.exists():
+        with open(report_path) as f:
+            return json.load(f)
+    return {}
+
+@st.cache_data
+def load_misconfig_findings():
+    """Load misconfiguration scanner results."""
+    from modules.misconfig_scanner import MisconfigScanner, generate_sample_policies
+    policies = generate_sample_policies()
+    scanner = MisconfigScanner()
+    findings = scanner.scan_policies(policies)
+    return findings, scanner.get_summary()
+
+
+# ═══════════════════════════════════════════════════════════════
+# PLOTLY THEME
+# ═══════════════════════════════════════════════════════════════
+
+PLOTLY_LAYOUT = dict(
+    paper_bgcolor=COLORS["bg_panel"],
+    plot_bgcolor=COLORS["bg_primary"],
+    font=dict(family="JetBrains Mono, monospace", color=COLORS["text_primary"], size=11),
+    xaxis=dict(gridcolor=COLORS["border"], zerolinecolor=COLORS["border"]),
+    yaxis=dict(gridcolor=COLORS["border"], zerolinecolor=COLORS["border"]),
+    margin=dict(l=40, r=20, t=40, b=40),
+    legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(size=10)),
+)
+
+
+def apply_theme(fig):
+    """Apply military SOC theme to plotly figure."""
+    fig.update_layout(**PLOTLY_LAYOUT)
+    return fig
+
+
+# ═══════════════════════════════════════════════════════════════
+# MAIN DASHBOARD
+# ═══════════════════════════════════════════════════════════════
+
+df = load_data()
+eval_report = load_eval_report()
+
+if df.empty:
+    st.error("⚠️ No data found. Run the pipeline first: `python main.py`")
+    st.stop()
+
+# ── Classification Banner ────────────────────────────────────
+st.markdown('<div class="classification-banner">⬛ CLASSIFIED — EGYPTIAN NATIONAL CYBER DEFENSE SYSTEM ⬛</div>',
+            unsafe_allow_html=True)
+st.markdown("")
+
+# ── Sidebar ──────────────────────────────────────────────────
+with st.sidebar:
+    st.markdown(f"""
+    <div style="text-align:center; padding: 20px 0;">
+        <div style="font-size: 2.5rem;">🛡️</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
+                    color: {COLORS['accent']}; letter-spacing: 2px; margin-top: 8px;">
+            AI CLOUD DEFENSE
+        </div>
+        <div style="font-size: 0.7rem; color: {COLORS['text_secondary']};
+                    letter-spacing: 1px; margin-top: 4px;">
+            EGYPTIAN CNI PROTECTION
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.markdown(f"**System Status:** <span style='color:{COLORS['success']}'>● OPERATIONAL</span>",
+                unsafe_allow_html=True)
+    st.markdown(f"**Last Scan:** {datetime.now().strftime('%Y-%m-%d %H:%M')}")
+    st.markdown(f"**Events Analyzed:** {len(df):,}")
+
+    if "is_malicious" in df.columns:
+        mal = int(df["is_malicious"].sum())
+        st.markdown(f"**Known Threats:** <span style='color:{COLORS['critical']}'>{mal}</span>",
+                    unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.markdown("##### 🎯 FILTERS")
+    risk_filter = st.multiselect("Risk Level",
+                                  ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+                                  default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
+
+    asset_filter = st.multiselect("Asset Type", df["asset_type"].unique().tolist(),
+                                   default=df["asset_type"].unique().tolist())
+
+# Apply filters
+filtered_df = df.copy()
+if "risk_band" in filtered_df.columns:
+    filtered_df = filtered_df[filtered_df["risk_band"].isin(risk_filter)]
+filtered_df = filtered_df[filtered_df["asset_type"].isin(asset_filter)]
+
+# ═══════════════════════════════════════════════════════════════
+# HEADER METRICS
+# ═══════════════════════════════════════════════════════════════
+
+st.markdown(f"## ⚡ THREAT INTELLIGENCE OVERVIEW")
+
+c1, c2, c3, c4, c5, c6 = st.columns(6)
+
+with c1:
+    st.metric("EVENTS", f"{len(filtered_df):,}")
+with c2:
+    threats = int(filtered_df["ml_prediction"].sum()) if "ml_prediction" in filtered_df.columns else 0
+    st.metric("ML THREATS", threats)
+with c3:
+    anomalies = int(filtered_df["anomaly_label"].sum()) if "anomaly_label" in filtered_df.columns else 0
+    st.metric("ANOMALIES", anomalies)
+with c4:
+    critical = int((filtered_df.get("risk_band", pd.Series()) == "CRITICAL").sum())
+    st.metric("CRITICAL", critical, delta=f"{'⚠' if critical > 0 else '✓'}")
+with c5:
+    sov_violations = int((filtered_df.get("sovereignty_compliant", pd.Series(1)) == 0).sum())
+    st.metric("SOV. VIOLATIONS", sov_violations)
+with c6:
+    if "risk_score" in filtered_df.columns:
+        avg_risk = filtered_df["risk_score"].mean()
+        st.metric("AVG RISK", f"{avg_risk:.1f}")
+
+st.markdown("---")
+
+# ═══════════════════════════════════════════════════════════════
+# TABS
+# ═══════════════════════════════════════════════════════════════
+
+tab_overview, tab_threats, tab_anomaly, tab_misconfig, tab_risk, tab_sovereignty, tab_reports = st.tabs([
+    "📊 OVERVIEW", "🎯 THREATS", "🧠 ANOMALIES",
+    "⚙️ MISCONFIG", "🔥 RISK MATRIX", "🏛️ SOVEREIGNTY", "📋 REPORTS"
+])
+
+# ─── TAB 1: OVERVIEW ────────────────────────────────────────
+with tab_overview:
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("#### 📡 Live Threat Feed")
+        # Terminal-style threat feed
+        if "ml_prediction" in filtered_df.columns:
+            threats_df = filtered_df[filtered_df["ml_prediction"] == 1].head(25)
+            feed_lines = []
+            for _, row in threats_df.iterrows():
+                risk_class = "threat" if row.get("risk_band") == "CRITICAL" else \
+                             "warning" if row.get("risk_band") == "HIGH" else "info"
+                feed_lines.append(
+                    f'<span class="{risk_class}">[{row.get("risk_band", "N/A")}]</span> '
+                    f'{row.get("event_name", "?")} | '
+                    f'<span class="info">{row.get("source_ip", "?")}</span> | '
+                    f'{row.get("user_name", "?")} | '
+                    f'Score: {row.get("risk_score", 0):.1f}'
+                )
+            if feed_lines:
+                st.markdown(
+                    '<div class="terminal-feed">' +
+                    '<br>'.join(feed_lines) +
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+            else:
+                st.info("No threats detected in current filter")
+
+    with col2:
+        st.markdown("#### 📈 Detection Engine Performance")
+        if eval_report:
+            perf_data = []
+            for engine_name in ["ml_detection", "anomaly_detection", "lstm_detection", "combined_detection"]:
+                if engine_name in eval_report:
+                    em = eval_report[engine_name]
+                    if isinstance(em, dict) and "f1_score" in em:
+                        perf_data.append({
+                            "Engine": engine_name.replace("_", " ").title(),
+                            "F1 Score": em["f1_score"],
+                            "Accuracy": em.get("accuracy", 0),
+                            "Recall": em.get("recall", 0),
+                        })
+
+            if perf_data:
+                perf_df = pd.DataFrame(perf_data)
+                fig = go.Figure()
+                for metric in ["F1 Score", "Accuracy", "Recall"]:
+                    fig.add_trace(go.Bar(
+                        name=metric,
+                        x=perf_df["Engine"],
+                        y=perf_df[metric],
+                        marker_color=COLORS["accent"] if metric == "F1 Score"
+                        else COLORS["warning"] if metric == "Accuracy"
+                        else COLORS["success"],
+                    ))
+                fig.update_layout(barmode='group', title="Detection Engine Metrics")
+                fig = apply_theme(fig)
+                st.plotly_chart(fig, use_container_width=True)
+            else:
+                st.info("Run the pipeline to generate evaluation metrics")
+        else:
+            st.info("No evaluation report found. Run `python main.py` first.")
+
+    # Risk Distribution & Event Category
+    col3, col4 = st.columns(2)
+    with col3:
+        if "risk_band" in filtered_df.columns:
+            st.markdown("#### 🎯 Risk Distribution")
+            risk_counts = filtered_df["risk_band"].value_counts()
+            color_map = {
+                "CRITICAL": COLORS["critical"],
+                "HIGH": COLORS["warning"],
+                "MEDIUM": "#FFA500",
+                "LOW": COLORS["success"],
+            }
+            fig = go.Figure(go.Pie(
+                labels=risk_counts.index.tolist(),
+                values=risk_counts.values.tolist(),
+                hole=0.55,
+                marker=dict(colors=[color_map.get(r, COLORS["accent"]) for r in risk_counts.index]),
+                textinfo="label+percent",
+                textfont=dict(size=12, color=COLORS["text_primary"]),
+            ))
+            fig.update_layout(title="Risk Level Breakdown", showlegend=True)
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+    with col4:
+        st.markdown("#### 📊 Events by Category")
+        if "event_category_encoded" in filtered_df.columns:
+            cat_labels = {0: "Auth", 1: "Read", 2: "Write", 3: "Defense Evasion",
+                          4: "Persistence", 5: "Priv Escalation", 6: "Exfiltration",
+                          7: "Lateral Movement", 8: "Resource Hijack", 9: "Impact"}
+            filtered_df["category_label"] = filtered_df["event_category_encoded"].map(cat_labels)
+            cat_counts = filtered_df["category_label"].value_counts().head(10)
+            fig = go.Figure(go.Bar(
+                x=cat_counts.values,
+                y=cat_counts.index,
+                orientation='h',
+                marker_color=COLORS["accent"],
+                marker_line=dict(color=COLORS["accent"], width=0.5),
+            ))
+            fig.update_layout(title="Event Category Frequency")
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+
+# ─── TAB 2: THREAT DETECTION ────────────────────────────────
+with tab_threats:
+    st.markdown("#### 🎯 AI Threat Detection Analysis")
+
+    if "ml_threat_score" in filtered_df.columns:
+        t1, t2 = st.columns(2)
+
+        with t1:
+            # Threat score distribution
+            fig = go.Figure()
+            fig.add_trace(go.Histogram(
+                x=filtered_df[filtered_df["is_malicious"] == 0]["ml_threat_score"],
+                name="Benign", marker_color=COLORS["success"], opacity=0.7,
+                nbinsx=50,
+            ))
+            fig.add_trace(go.Histogram(
+                x=filtered_df[filtered_df["is_malicious"] == 1]["ml_threat_score"],
+                name="Malicious", marker_color=COLORS["critical"], opacity=0.7,
+                nbinsx=50,
+            ))
+            fig.update_layout(
+                title="ML Threat Score Distribution",
+                barmode="overlay",
+                xaxis_title="Threat Score",
+                yaxis_title="Count",
+            )
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+        with t2:
+            # Top threats table
+            st.markdown("##### 🔴 Top 15 Highest Risk Events")
+            if "risk_score" in filtered_df.columns:
+                top = filtered_df.nlargest(15, "risk_score")[
+                    ["event_name", "user_name", "source_ip", "risk_score", "risk_band", "asset_type"]
+                ].reset_index(drop=True)
+                st.dataframe(top, use_container_width=True, height=400)
+
+        # ROC Curve
+        if eval_report and "ml_detection" in eval_report:
+            roc_data = eval_report["ml_detection"].get("roc_curve")
+            if roc_data:
+                st.markdown("##### 📈 ROC Curve — ML Ensemble")
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(
+                    x=roc_data["fpr"], y=roc_data["tpr"],
+                    mode="lines", name="ML Ensemble",
+                    line=dict(color=COLORS["accent"], width=2),
+                ))
+                fig.add_trace(go.Scatter(
+                    x=[0, 1], y=[0, 1],
+                    mode="lines", name="Random",
+                    line=dict(color=COLORS["text_secondary"], dash="dash"),
+                ))
+                auc = eval_report["ml_detection"].get("roc_auc", 0)
+                fig.update_layout(
+                    title=f"ROC Curve (AUC = {auc:.4f})",
+                    xaxis_title="False Positive Rate",
+                    yaxis_title="True Positive Rate",
+                )
+                fig = apply_theme(fig)
+                st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.warning("No ML detection results. Run the pipeline first.")
+
+
+# ─── TAB 3: ANOMALY DETECTION ───────────────────────────────
+with tab_anomaly:
+    st.markdown("#### 🧠 Anomaly Detection Analysis")
+
+    a1, a2 = st.columns(2)
+
+    with a1:
+        if "anomaly_score_normalized" in filtered_df.columns:
+            st.markdown("##### Isolation Forest Anomaly Scores")
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(
+                x=list(range(len(filtered_df))),
+                y=filtered_df["anomaly_score_normalized"],
+                mode="markers",
+                marker=dict(
+                    size=4,
+                    color=filtered_df["anomaly_score_normalized"],
+                    colorscale=[[0, COLORS["success"]], [0.5, COLORS["warning"]], [1.0, COLORS["critical"]]],
+                    showscale=True,
+                    colorbar=dict(title="Anomaly Score"),
+                ),
+                text=filtered_df["event_name"],
+                hovertemplate="%{text}<br>Score: %{y:.3f}<extra></extra>",
+            ))
+            fig.update_layout(
+                title="Event Anomaly Scores",
+                xaxis_title="Event Index",
+                yaxis_title="Anomaly Score (higher = more anomalous)",
+            )
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+    with a2:
+        if "lstm_anomaly_score" in filtered_df.columns:
+            st.markdown("##### LSTM Autoencoder Reconstruction Error")
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(
+                x=list(range(len(filtered_df))),
+                y=filtered_df["lstm_anomaly_score"],
+                mode="markers",
+                marker=dict(
+                    size=4,
+                    color=filtered_df["lstm_anomaly_score"],
+                    colorscale=[[0, "#1a1a2e"], [0.5, COLORS["accent"]], [1.0, COLORS["critical"]]],
+                    showscale=True,
+                    colorbar=dict(title="LSTM Score"),
+                ),
+                text=filtered_df["event_name"],
+                hovertemplate="%{text}<br>LSTM Score: %{y:.3f}<extra></extra>",
+            ))
+            fig.update_layout(
+                title="LSTM Behavioral Anomaly Scores",
+                xaxis_title="Event Index",
+                yaxis_title="Reconstruction Error Score",
+            )
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+        elif "anomaly_label" in filtered_df.columns:
+            st.markdown("##### Anomaly by Event Type")
+            anomaly_events = filtered_df[filtered_df["anomaly_label"] == 1]["event_name"].value_counts().head(10)
+            fig = go.Figure(go.Bar(
+                x=anomaly_events.values,
+                y=anomaly_events.index,
+                orientation='h',
+                marker_color=COLORS["warning"],
+            ))
+            fig.update_layout(title="Most Common Anomalous Events")
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+
+# ─── TAB 4: MISCONFIGURATION PANEL ──────────────────────────
+with tab_misconfig:
+    st.markdown("#### ⚙️ Cloud Configuration Security Scanner")
+
+    findings, summary = load_misconfig_findings()
+
+    mc1, mc2, mc3 = st.columns(3)
+    with mc1:
+        st.metric("TOTAL FINDINGS", summary["total_findings"])
+    with mc2:
+        st.metric("CRITICAL", summary.get("critical_count", 0))
+    with mc3:
+        st.metric("HIGH", summary.get("high_count", 0))
+
+    st.markdown("")
+
+    mc_col1, mc_col2 = st.columns(2)
+    with mc_col1:
+        # Severity distribution
+        sev_data = summary.get("by_severity", {})
+        if sev_data:
+            fig = go.Figure(go.Bar(
+                x=list(sev_data.keys()),
+                y=list(sev_data.values()),
+                marker_color=[
+                    COLORS["critical"] if k == "CRITICAL"
+                    else COLORS["warning"] if k == "HIGH"
+                    else "#FFA500" if k == "MEDIUM"
+                    else COLORS["success"]
+                    for k in sev_data.keys()
+                ],
+            ))
+            fig.update_layout(title="Findings by Severity")
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+    with mc_col2:
+        # Type distribution
+        type_data = summary.get("by_type", {})
+        if type_data:
+            fig = go.Figure(go.Bar(
+                x=list(type_data.values()),
+                y=[t.replace("_", " ") for t in type_data.keys()],
+                orientation='h',
+                marker_color=COLORS["accent"],
+            ))
+            fig.update_layout(title="Findings by Type")
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+    # Detailed findings table
+    st.markdown("##### 📋 Detailed Findings")
+    if findings:
+        findings_df = pd.DataFrame(findings)
+        display_cols = ["severity", "finding_type", "policy_name", "description"]
+        available = [c for c in display_cols if c in findings_df.columns]
+        st.dataframe(
+            findings_df[available].sort_values("severity", ascending=True),
+            use_container_width=True,
+            height=400,
+        )
+
+
+# ─── TAB 5: RISK HEATMAP ────────────────────────────────────
+with tab_risk:
+    st.markdown("#### 🔥 Risk Score Heatmap")
+
+    if "risk_score" in filtered_df.columns:
+        r1, r2 = st.columns(2)
+
+        with r1:
+            # Risk by asset type and severity
+            st.markdown("##### Risk by Asset Type")
+            risk_pivot = filtered_df.groupby("asset_type")["risk_score"].agg(
+                ["mean", "max", "count"]
+            ).round(2).sort_values("mean", ascending=False)
+            risk_pivot.columns = ["Avg Risk", "Max Risk", "Count"]
+            st.dataframe(risk_pivot, use_container_width=True)
+
+            # Heatmap: Risk by time and asset
+            if "hour_of_day" in filtered_df.columns:
+                st.markdown("##### Risk Heatmap: Hour × Asset")
+                heatmap_data = filtered_df.groupby(
+                    ["hour_of_day", "asset_type"]
+                )["risk_score"].mean().reset_index()
+                heatmap_pivot = heatmap_data.pivot(
+                    index="asset_type", columns="hour_of_day", values="risk_score"
+                ).fillna(0)
+
+                fig = go.Figure(go.Heatmap(
+                    z=heatmap_pivot.values,
+                    x=[str(h) for h in heatmap_pivot.columns],
+                    y=heatmap_pivot.index.tolist(),
+                    colorscale=[[0, COLORS["bg_primary"]], [0.3, COLORS["accent"]],
+                                [0.7, COLORS["warning"]], [1.0, COLORS["critical"]]],
+                    hoverongaps=False,
+                ))
+                fig.update_layout(
+                    title="Average Risk: Hour of Day × Asset Type",
+                    xaxis_title="Hour of Day",
+                    yaxis_title="Asset Type",
+                )
+                fig = apply_theme(fig)
+                st.plotly_chart(fig, use_container_width=True)
+
+        with r2:
+            # Risk score histogram
+            fig = go.Figure()
+            for band, color in [("CRITICAL", COLORS["critical"]),
+                                ("HIGH", COLORS["warning"]),
+                                ("MEDIUM", "#FFA500"),
+                                ("LOW", COLORS["success"])]:
+                band_data = filtered_df[filtered_df["risk_band"] == band]["risk_score"]
+                if len(band_data) > 0:
+                    fig.add_trace(go.Histogram(
+                        x=band_data, name=band, marker_color=color,
+                        opacity=0.7, nbinsx=30,
+                    ))
+            fig.update_layout(
+                title="Risk Score Distribution",
+                barmode="overlay",
+                xaxis_title="Risk Score",
+                yaxis_title="Event Count",
+            )
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+            # Radar chart: Top risk factors
+            if "severity_component" in filtered_df.columns:
+                st.markdown("##### 🎯 Average Risk Components")
+                avg_components = {
+                    "Severity": filtered_df["severity_component"].mean(),
+                    "Impact": filtered_df["impact_component"].mean(),
+                    "Sensitivity": filtered_df["sensitivity_component"].mean(),
+                }
+                if "sovereignty_multiplier" in filtered_df.columns:
+                    avg_components["Sov. Penalty"] = filtered_df["sovereignty_multiplier"].mean()
+
+                fig = go.Figure(go.Scatterpolar(
+                    r=list(avg_components.values()),
+                    theta=list(avg_components.keys()),
+                    fill='toself',
+                    fillcolor=f"rgba(0, 240, 255, 0.1)",
+                    line=dict(color=COLORS["accent"], width=2),
+                ))
+                fig.update_layout(
+                    title="Risk Component Radar",
+                    polar=dict(
+                        bgcolor=COLORS["bg_primary"],
+                        angularaxis=dict(tickcolor=COLORS["text_secondary"]),
+                        radialaxis=dict(gridcolor=COLORS["border"]),
+                    ),
+                )
+                fig = apply_theme(fig)
+                st.plotly_chart(fig, use_container_width=True)
+
+
+# ─── TAB 6: SOVEREIGNTY ─────────────────────────────────────
+with tab_sovereignty:
+    st.markdown("#### 🏛️ Egyptian Data Sovereignty Monitor")
+
+    if "sovereignty_compliant" in filtered_df.columns:
+        s1, s2, s3 = st.columns(3)
+        compliant_count = int(filtered_df["sovereignty_compliant"].sum())
+        total = len(filtered_df)
+        non_compliant = total - compliant_count
+        rate = (compliant_count / total * 100) if total > 0 else 0
+
+        with s1:
+            st.metric("COMPLIANCE RATE", f"{rate:.1f}%")
+        with s2:
+            st.metric("COMPLIANT EVENTS", compliant_count)
+        with s3:
+            if non_compliant > 0:
+                st.markdown(f'<div class="critical-blink">⚠ {non_compliant} VIOLATIONS</div>',
+                            unsafe_allow_html=True)
+            else:
+                st.metric("VIOLATIONS", 0)
+
+        sc1, sc2 = st.columns(2)
+        with sc1:
+            # Region distribution
+            st.markdown("##### 🌍 Activity by Region")
+            region_counts = filtered_df["aws_region"].value_counts()
+            colors = [COLORS["success"] if r in ["eg-cairo-1", "eg-cairo-2"] else COLORS["critical"]
+                      for r in region_counts.index]
+            fig = go.Figure(go.Bar(
+                x=region_counts.index, y=region_counts.values,
+                marker_color=colors,
+            ))
+            fig.update_layout(title="Events by AWS Region")
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+        with sc2:
+            # Non-compliant events detail
+            st.markdown("##### ⚠️ Sovereignty Violation Details")
+            violations = filtered_df[filtered_df["sovereignty_compliant"] == 0]
+            if len(violations) > 0:
+                viol_summary = violations.groupby(["aws_region", "asset_type"]).size().reset_index(name="count")
+                st.dataframe(viol_summary.sort_values("count", ascending=False),
+                             use_container_width=True)
+            else:
+                st.success("✅ All events comply with Egyptian data sovereignty requirements")
+    else:
+        st.info("Sovereignty data not available. Run the pipeline with sovereignty checks.")
+
+
+# ─── TAB 7: REPORTS ──────────────────────────────────────────
+with tab_reports:
+    st.markdown("#### 📋 Report Generation & Export")
+
+    # Incident Timeline
+    st.markdown("##### 📅 Incident Timeline")
+    if "ml_prediction" in filtered_df.columns and "hour_of_day" in filtered_df.columns:
+        timeline = filtered_df.groupby("hour_of_day").agg(
+            total_events=("event_name", "count"),
+            threats=("ml_prediction", "sum"),
+            avg_risk=("risk_score", "mean") if "risk_score" in filtered_df.columns else ("is_malicious", "mean"),
+        ).reset_index()
+
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(
+            x=timeline["hour_of_day"], y=timeline["total_events"],
+            mode="lines+markers", name="Total Events",
+            line=dict(color=COLORS["text_secondary"], width=1),
+            marker=dict(size=6),
+        ))
+        fig.add_trace(go.Scatter(
+            x=timeline["hour_of_day"], y=timeline["threats"],
+            mode="lines+markers", name="Threats Detected",
+            line=dict(color=COLORS["critical"], width=2),
+            marker=dict(size=8),
+            fill="tonexty",
+            fillcolor=f"rgba(255, 0, 60, 0.1)",
+        ))
+        fig.update_layout(
+            title="Event & Threat Timeline (24h)",
+            xaxis_title="Hour of Day",
+            yaxis_title="Count",
+        )
+        fig = apply_theme(fig)
+        st.plotly_chart(fig, use_container_width=True)
+
+    # Export buttons
+    st.markdown("##### 📥 Export Forensic Package")
+    exp1, exp2, exp3 = st.columns(3)
+    with exp1:
+        csv_data = filtered_df.to_csv(index=False)
+        st.download_button(
+            "⬇ DOWNLOAD FULL REPORT (CSV)",
+            csv_data,
+            file_name=f"security_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
+            mime="text/csv",
+        )
+    with exp2:
+        if "ml_prediction" in filtered_df.columns:
+            threat_csv = filtered_df[filtered_df["ml_prediction"] == 1].to_csv(index=False)
+            st.download_button(
+                "⬇ DOWNLOAD THREATS ONLY (CSV)",
+                threat_csv,
+                file_name=f"threats_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv",
+                mime="text/csv",
+            )
+    with exp3:
+        if eval_report:
+            report_json = json.dumps(eval_report, indent=2, default=str)
+            st.download_button(
+                "⬇ DOWNLOAD EVALUATION (JSON)",
+                report_json,
+                file_name=f"evaluation_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json",
+                mime="application/json",
+            )
+
+    # Alert details
+    st.markdown("##### 🔍 Alert Details — Interactive Explorer")
+    if "risk_score" in filtered_df.columns:
+        display_cols = ["event_name", "user_name", "source_ip", "aws_region",
+                        "asset_type", "risk_score", "risk_band", "ml_threat_score",
+                        "anomaly_score_normalized"]
+        available = [c for c in display_cols if c in filtered_df.columns]
+        st.dataframe(
+            filtered_df[available].sort_values("risk_score", ascending=False).head(50),
+            use_container_width=True,
+            height=400,
+        )
+
+
+# ── Footer ───────────────────────────────────────────────────
+st.markdown("---")
+st.markdown(
+    f'<div style="text-align:center; color:{COLORS["text_secondary"]}; font-size:0.7rem; '
+    f'font-family: JetBrains Mono, monospace; letter-spacing: 2px;">'
+    f'AI CLOUD DEFENSE SYSTEM v2.0 | EGYPTIAN CNI PROTECTION | {datetime.now().year}'
+    f'</div>',
+    unsafe_allow_html=True,
+)

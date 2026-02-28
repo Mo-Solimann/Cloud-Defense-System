@@ -1,0 +1,127 @@
+{
+  "ml_detection": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "confusion_matrix": [
+      [
+        4250,
+        0
+      ],
+      [
+        0,
+        750
+      ]
+    ],
+    "roc_auc": 1.0,
+    "roc_curve": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009411764705882353,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.9666666666666667,
+        0.984,
+        0.9906666666666667,
+        0.996,
+        0.9986666666666667,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "pr_curve": {
+      "precision": [
+        0.15,
+        0.9946949602122016,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        0.9986666666666667,
+        0.996,
+        0.9906666666666667,
+        0.984,
+        0.9666666666666667,
+        0.0
+      ]
+    }
+  },
+  "anomaly_detection": {
+    "accuracy": 0.9944,
+    "precision": 0.9813333333333333,
+    "recall": 0.9813333333333333,
+    "f1_score": 0.9813333333333333
+  },
+  "lstm_detection": {
+    "accuracy": 0.85,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0
+  },
+  "combined_detection": {
+    "accuracy": 0.9972,
+    "precision": 0.981675392670157,
+    "recall": 1.0,
+    "f1_score": 0.9907529722589168,
+    "confusion_matrix": [
+      [
+        4236,
+        14
+      ],
+      [
+        0,
+        750
+      ]
+    ]
+  },
+  "risk_scoring": {
+    "malicious_mean_risk": 55.19408,
+    "benign_mean_risk": 2.680823529411765,
+    "malicious_median_risk": 48.495,
+    "benign_median_risk": 2.0,
+    "separation_ratio": 20.588479396146926,
+    "risk_distribution": {
+      "LOW": 4281,
+      "MEDIUM": 352,
+      "HIGH": 311,
+      "CRITICAL": 56
+    }
+  },
+  "sovereignty_compliance": {
+    "total_checked": 5000,
+    "compliant": 4300,
+    "non_compliant": 700,
+    "compliance_rate": 86.0,
+    "total_violations": 1373,
+    "violation_types": {
+      "data_residency": 643,
+      "geo_fence": 365,
+      "cross_border": 365
+    }
+  },
+  "overall_assessment": {
+    "avg_f1_score": 0.7430215763980625,
+    "max_f1_score": 1.0,
+    "detectors_evaluated": 4,
+    "system_rating": "ACCEPTABLE"
+  },
+  "generated_at": "2026-02-27T21:51:19.709356"
+}

@@ -1,0 +1,21 @@
+policy_name,finding_type,severity,severity_score,description,resource_arn,recommendation
+AdminFullAccess-INSECURE,WILDCARD_ACTION,CRITICAL,10,Policy 'AdminFullAccess-INSECURE' grants unrestricted Action:* access,*,Replace Action:* with specific required permissions (least privilege)
+AdminFullAccess-INSECURE,MISSING_MFA,CRITICAL,10,Admin policy 'AdminFullAccess-INSECURE' does not enforce MFA,admin-egypt-01,Add MFA condition: aws:MultiFactorAuthPresent = true
+AdminFullAccess-INSECURE,BROAD_TRUST_POLICY,HIGH,8,Policy 'AdminFullAccess-INSECURE' has wildcard Principal (any entity can assume),admin-egypt-01,Restrict Principal to specific AWS accounts or roles
+S3-PublicBucket-INSECURE,PUBLIC_S3_BUCKET,CRITICAL,10,S3 policy 'S3-PublicBucket-INSECURE' allows public access (Principal: *),arn:aws:s3:::egypt-public-data/*,Remove public access. Use VPC endpoints for internal access.
+S3-PublicBucket-INSECURE,MISSING_REGION_RESTRICTION,MEDIUM,5,Policy 'S3-PublicBucket-INSECURE' lacks region restriction for sovereignty compliance,arn:aws:s3:::egypt-public-data/*,"Add Condition: aws:RequestedRegion = ['eg-cairo-1', 'eg-cairo-2']"
+IAM-OverlyBroadTrust-INSECURE,WILDCARD_RESOURCE,HIGH,8,Policy 'IAM-OverlyBroadTrust-INSECURE' applies sensitive actions to Resource:*,*,Restrict Resource to specific ARNs needed
+IAM-OverlyBroadTrust-INSECURE,BROAD_TRUST_POLICY,HIGH,8,Statement in 'IAM-OverlyBroadTrust-INSECURE' has Principal AWS:*,cross-account-role,Specify exact account IDs in Principal
+Lambda-WildcardService-INSECURE,WILDCARD_RESOURCE,HIGH,8,Policy 'Lambda-WildcardService-INSECURE' applies sensitive actions to Resource:*,*,Restrict Resource to specific ARNs needed
+Lambda-WildcardService-INSECURE,SERVICE_WILDCARD,MEDIUM,5,Policy 'Lambda-WildcardService-INSECURE' grants full lambda:* access,*,Replace lambda:* with specific lambda actions needed
+Lambda-WildcardService-INSECURE,MISSING_REGION_RESTRICTION,MEDIUM,5,Policy 'Lambda-WildcardService-INSECURE' lacks region restriction for sovereignty compliance,*,"Add Condition: aws:RequestedRegion = ['eg-cairo-1', 'eg-cairo-2']"
+EC2-NoRegionRestriction-INSECURE,WILDCARD_RESOURCE,HIGH,8,Policy 'EC2-NoRegionRestriction-INSECURE' applies sensitive actions to Resource:*,*,Restrict Resource to specific ARNs needed
+EC2-NoRegionRestriction-INSECURE,MISSING_REGION_RESTRICTION,MEDIUM,5,Policy 'EC2-NoRegionRestriction-INSECURE' lacks region restriction for sovereignty compliance,*,"Add Condition: aws:RequestedRegion = ['eg-cairo-1', 'eg-cairo-2']"
+StaleAdmin-INSECURE,WILDCARD_RESOURCE,HIGH,8,Policy 'StaleAdmin-INSECURE' applies sensitive actions to Resource:*,*,Restrict Resource to specific ARNs needed
+StaleAdmin-INSECURE,MISSING_MFA,CRITICAL,10,Admin policy 'StaleAdmin-INSECURE' does not enforce MFA,former-admin-99,Add MFA condition: aws:MultiFactorAuthPresent = true
+StaleAdmin-INSECURE,STALE_CREDENTIALS,HIGH,8,Policy 'StaleAdmin-INSECURE' attached to user inactive for 120 days with admin permissions,former-admin-99,Disable or remove unused admin credentials
+StaleAdmin-INSECURE,SERVICE_WILDCARD,MEDIUM,5,Policy 'StaleAdmin-INSECURE' grants full iam:* access,*,Replace iam:* with specific iam actions needed
+StaleAdmin-INSECURE,SERVICE_WILDCARD,MEDIUM,5,Policy 'StaleAdmin-INSECURE' grants full s3:* access,*,Replace s3:* with specific s3 actions needed
+StaleAdmin-INSECURE,MISSING_REGION_RESTRICTION,MEDIUM,5,Policy 'StaleAdmin-INSECURE' lacks region restriction for sovereignty compliance,*,"Add Condition: aws:RequestedRegion = ['eg-cairo-1', 'eg-cairo-2']"
+KMS-WildcardResource-INSECURE,WILDCARD_RESOURCE,HIGH,8,Policy 'KMS-WildcardResource-INSECURE' applies sensitive actions to Resource:*,*,Restrict Resource to specific ARNs needed
+KMS-WildcardResource-INSECURE,MISSING_REGION_RESTRICTION,MEDIUM,5,Policy 'KMS-WildcardResource-INSECURE' lacks region restriction for sovereignty compliance,*,"Add Condition: aws:RequestedRegion = ['eg-cairo-1', 'eg-cairo-2']"
