@@ -41,6 +41,60 @@ st.set_page_config(
 )
 
 # ═══════════════════════════════════════════════════════════════
+# AUTHENTICATION GATE
+# ═══════════════════════════════════════════════════════════════
+
+def check_credentials():
+    """Show login form and validate credentials."""
+    if "authenticated" not in st.session_state:
+        st.session_state.authenticated = False
+
+    if st.session_state.authenticated:
+        return True
+
+    # Login form
+    st.markdown("""
+    <div style="text-align:center; padding: 60px 0 20px 0;">
+        <div style="font-size: 3rem;">🛡️</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem;
+                    color: #00F0FF; letter-spacing: 3px; margin-top: 12px;">
+            AI CLOUD DEFENSE SYSTEM
+        </div>
+        <div style="font-size: 0.8rem; color: #8892A0;
+                    letter-spacing: 2px; margin-top: 8px;">
+            EGYPTIAN CNI — SECURE ACCESS REQUIRED
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    col1, col2, col3 = st.columns([1, 1.5, 1])
+    with col2:
+        with st.form("login_form"):
+            username = st.text_input("Username", placeholder="Enter username")
+            password = st.text_input("Password", type="password", placeholder="Enter password")
+            submit = st.form_submit_button("🔐  ACCESS SYSTEM", use_container_width=True)
+
+            if submit:
+                # Get credentials from secrets (Streamlit Cloud) or fallback defaults
+                try:
+                    valid_user = st.secrets["credentials"]["username"]
+                    valid_pass = st.secrets["credentials"]["password"]
+                except (KeyError, FileNotFoundError):
+                    valid_user = "admin"
+                    valid_pass = "admin123"
+
+                if username == valid_user and password == valid_pass:
+                    st.session_state.authenticated = True
+                    st.rerun()
+                else:
+                    st.error("❌ Invalid credentials. Access denied.")
+
+    return False
+
+if not check_credentials():
+    st.stop()
+
+# ═══════════════════════════════════════════════════════════════
 # AUTO-REFRESH — dashboard reloads every 60 seconds
 # ═══════════════════════════════════════════════════════════════
 st_autorefresh(interval=60_000, key="live_refresh")

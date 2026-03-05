@@ -29,5 +29,8 @@ Thumbs.db
 # Data artifacts (keep structure, ignore large files)
 *.db
 
+# Streamlit secrets (credentials — never push to GitHub)
+.streamlit/secrets.toml
+
 # Misc
 *.log

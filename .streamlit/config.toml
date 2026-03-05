@@ -1,0 +1,12 @@
+[server]
+headless = true
+port = 8501
+enableCORS = false
+enableXsrfProtection = false
+
+[theme]
+base = "dark"
+primaryColor = "#00F0FF"
+backgroundColor = "#0A0E14"
+secondaryBackgroundColor = "#111820"
+textColor = "#C5CDD8"
