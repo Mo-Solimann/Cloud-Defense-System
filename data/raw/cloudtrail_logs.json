@@ -166030,6 +166030,963 @@
     "errorCode": null,
     "assetType": "military",
     "is_malicious": 0
+  },
+  {
+    "eventID": "0ba138bd-06e1-433a-b74e-ec0a50a42489",
+    "eventTime": "2026-03-05T11:54:22Z",
+    "eventName": "PutObject",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "write",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "devops-cairo-03",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/devops-cairo-03"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-489"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "bba7d70c-64cf-471f-ba81-fe9d1a23c02b",
+    "eventTime": "2026-03-05T17:05:37Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "console.amazonaws.com",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "efe6a10b-c619-4860-a77e-dc9dc07c1bef",
+    "eventTime": "2026-03-05T20:39:56Z",
+    "eventName": "DeleteBucket",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "impact",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "rogue-admin-88",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/rogue-admin-88"
+    },
+    "userAgent": "aws-sdk-java/2.20.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-180"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "e7463694-b709-4d6c-9af1-f2feac10f614",
+    "eventTime": "2026-03-05T17:12:45Z",
+    "eventName": "DescribeSecurityGroups",
+    "eventSource": "ec2.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "65053404-250f-4eae-a7bb-8af6bb2cab01",
+    "eventTime": "2026-03-05T05:44:27Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "f8cf488d-a21e-4281-8ab9-63b13c942272",
+    "eventTime": "2026-03-05T11:54:22Z",
+    "eventName": "PutObject",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "write",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "devops-cairo-03",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/devops-cairo-03"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-489"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "f896278a-e3d3-4fbb-9611-04ec5e4f0db8",
+    "eventTime": "2026-03-05T17:05:37Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "console.amazonaws.com",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "b22ba00d-c4e7-40a1-b6ca-bf9b4395d24d",
+    "eventTime": "2026-03-05T20:39:56Z",
+    "eventName": "DeleteBucket",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "impact",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "rogue-admin-88",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/rogue-admin-88"
+    },
+    "userAgent": "aws-sdk-java/2.20.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-180"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "91ea67d2-ef8a-4f7a-abf3-dc40f7c388de",
+    "eventTime": "2026-03-05T17:12:45Z",
+    "eventName": "DescribeSecurityGroups",
+    "eventSource": "ec2.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "2f05fcd8-4377-4920-b04c-7a463e230c6c",
+    "eventTime": "2026-03-05T05:44:27Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "67e0b752-4e1d-4ace-b7c7-8bb02c57d279",
+    "eventTime": "2026-03-05T11:54:22Z",
+    "eventName": "PutObject",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "write",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "devops-cairo-03",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/devops-cairo-03"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-489"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "5033abce-a4a8-4b2f-8c67-0e95f96e1db6",
+    "eventTime": "2026-03-05T17:05:37Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "console.amazonaws.com",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "4ac419b1-8318-4ef8-864d-c6eaea0b6711",
+    "eventTime": "2026-03-05T20:39:56Z",
+    "eventName": "DeleteBucket",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "impact",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "rogue-admin-88",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/rogue-admin-88"
+    },
+    "userAgent": "aws-sdk-java/2.20.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-180"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "9286c629-eaa7-4e1a-9e87-a1a6da4ff886",
+    "eventTime": "2026-03-05T17:12:45Z",
+    "eventName": "DescribeSecurityGroups",
+    "eventSource": "ec2.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "b7f74b34-b504-48c9-af1e-8f5474b15ffa",
+    "eventTime": "2026-03-05T05:44:27Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "24e4e26d-a5a5-4046-9703-55566e381016",
+    "eventTime": "2026-03-05T14:40:53Z",
+    "eventName": "ConsoleLogin",
+    "eventSource": "signin.amazonaws.com",
+    "eventCategory": "authentication",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "mfaAuthenticated": "false"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "c9f927cf-e688-48b4-9d5e-73c3efb13c41",
+    "eventTime": "2026-03-05T06:41:31Z",
+    "eventName": "ConsoleLogin",
+    "eventSource": "signin.amazonaws.com",
+    "eventCategory": "authentication",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "soc-analyst-02",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/soc-analyst-02"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "mfaAuthenticated": "true"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "telecom",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "524f96c7-dd47-4f97-b23c-4843847288cd",
+    "eventTime": "2026-03-05T10:53:49Z",
+    "eventName": "ListUsers",
+    "eventSource": "iam.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "healthcare",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "63d67d72-950b-48eb-aa82-27f805136447",
+    "eventTime": "2026-03-05T18:25:23Z",
+    "eventName": "AttachUserPolicy",
+    "eventSource": "iam.amazonaws.com",
+    "eventCategory": "privilege_escalation",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "23.129.64.100",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "shadow-operator-66",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/shadow-operator-66"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {
+      "userName": "new-user-864"
+    },
+    "responseElements": {
+      "result": "Failure"
+    },
+    "errorCode": "InvalidParameterValue",
+    "assetType": "education",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "d2b8531a-12d2-40bf-95ab-4ab9a684f981",
+    "eventTime": "2026-03-05T19:40:10Z",
+    "eventName": "PutObject",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "write",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "196.219.50.30",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "soc-analyst-02",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/soc-analyst-02"
+    },
+    "userAgent": "python-requests/2.31.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-799"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "a1d00e76-4caf-4af2-92ed-cd032f7167f6",
+    "eventTime": "2026-03-05T03:03:11Z",
+    "eventName": "DescribeAlarms",
+    "eventSource": "monitoring.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "196.219.50.30",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "python-requests/2.31.0",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "2c2758bf-b9f1-4760-9dd0-d4ee0bb86427",
+    "eventTime": "2026-03-05T17:27:27Z",
+    "eventName": "PutBucketPolicy",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "exfiltration",
+    "awsRegion": "eu-west-1",
+    "sourceIPAddress": "45.33.32.156",
+    "userIdentity": {
+      "type": "Root",
+      "userName": "rogue-admin-88",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/rogue-admin-88"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-688"
+    },
+    "responseElements": {
+      "result": "Failure"
+    },
+    "errorCode": "UnauthorizedAccess",
+    "assetType": "education",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "167f57ef-acf3-4ed9-a3eb-6859761e26b4",
+    "eventTime": "2026-03-05T12:09:11Z",
+    "eventName": "DescribeVpcs",
+    "eventSource": "ec2.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "monitor-giza-05",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/monitor-giza-05"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "442970df-ca52-41e9-b574-8c2c3338d1a7",
+    "eventTime": "2026-03-05T15:44:05Z",
+    "eventName": "DescribeAlarms",
+    "eventSource": "monitoring.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "operator-nile-04",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/operator-nile-04"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "telecom",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "ea0e8e07-b8e0-4f5a-b57f-90ddce466084",
+    "eventTime": "2026-03-05T14:02:07Z",
+    "eventName": "ConsoleLogin",
+    "eventSource": "signin.amazonaws.com",
+    "eventCategory": "authentication",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "devops-cairo-03",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/devops-cairo-03"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {
+      "mfaAuthenticated": "false"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "energy",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "858b3c03-fb8f-4491-9afa-b985e436eb10",
+    "eventTime": "2026-03-05T11:54:22Z",
+    "eventName": "PutObject",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "write",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "devops-cairo-03",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/devops-cairo-03"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-489"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "b5279ea5-64d1-424f-9993-e1730d8a5604",
+    "eventTime": "2026-03-05T17:05:37Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "console.amazonaws.com",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "10a7b4dc-f4a2-47ee-bdaa-5a47f9c78a5f",
+    "eventTime": "2026-03-05T20:39:56Z",
+    "eventName": "DeleteBucket",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "impact",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "rogue-admin-88",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/rogue-admin-88"
+    },
+    "userAgent": "aws-sdk-java/2.20.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-180"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "9a171609-42de-48d6-a0ae-35ea04cef913",
+    "eventTime": "2026-03-05T17:12:45Z",
+    "eventName": "DescribeSecurityGroups",
+    "eventSource": "ec2.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "8a217408-8219-4321-a64e-22e85bee11be",
+    "eventTime": "2026-03-05T05:44:27Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "d596c479-821f-4bcc-9332-ef22420e490f",
+    "eventTime": "2026-03-05T08:47:04Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "196.219.50.30",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "6b97fe0f-e423-4474-8f66-a9d87888c499",
+    "eventTime": "2026-03-05T10:10:23Z",
+    "eventName": "AssumeRole",
+    "eventSource": "sts.amazonaws.com",
+    "eventCategory": "authentication",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "196.219.50.30",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "aws-sdk-java/2.20.0",
+    "requestParameters": {
+      "mfaAuthenticated": "true"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "commercial",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "6860ec4c-2498-41ad-98ad-fc57db928809",
+    "eventTime": "2026-03-05T05:27:19Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "soc-analyst-02",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/soc-analyst-02"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "healthcare",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "57f2a018-4b5d-4aea-b818-b9c2043a3ca7",
+    "eventTime": "2026-03-05T01:01:34Z",
+    "eventName": "PutBucketPolicy",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "exfiltration",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "171.25.193.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "compromised-user-99",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/compromised-user-99"
+    },
+    "userAgent": "python-requests/2.31.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-602"
+    },
+    "responseElements": {
+      "result": "Failure"
+    },
+    "errorCode": "AccessDenied",
+    "assetType": "education",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "6786703d-0a5b-451c-a1fb-1fa61316ec2d",
+    "eventTime": "2026-03-05T06:18:14Z",
+    "eventName": "ConsoleLogin",
+    "eventSource": "signin.amazonaws.com",
+    "eventCategory": "authentication",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "operator-nile-04",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/operator-nile-04"
+    },
+    "userAgent": "console.amazonaws.com",
+    "requestParameters": {
+      "mfaAuthenticated": "false"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "8e0fa187-1721-46d1-8b94-b7a029e3390b",
+    "eventTime": "2026-03-05T11:54:22Z",
+    "eventName": "PutObject",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "write",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.44.200.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "devops-cairo-03",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/devops-cairo-03"
+    },
+    "userAgent": "aws-cli/2.13.0 Python/3.11.4",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-489"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "2cdb038d-2cb9-4664-84c4-63eab764c762",
+    "eventTime": "2026-03-05T17:05:37Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-2",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "console.amazonaws.com",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "military",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "ae4d0fb3-9a97-4c73-ac43-f6e95417e1ce",
+    "eventTime": "2026-03-05T20:39:56Z",
+    "eventName": "DeleteBucket",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "impact",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "rogue-admin-88",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/rogue-admin-88"
+    },
+    "userAgent": "aws-sdk-java/2.20.0",
+    "requestParameters": {
+      "bucketName": "egypt-cni-bucket-180"
+    },
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "financial",
+    "is_malicious": 1
+  },
+  {
+    "eventID": "16a0ffc5-0bbf-4b08-bea0-e3adb4a6346e",
+    "eventTime": "2026-03-05T17:12:45Z",
+    "eventName": "DescribeSecurityGroups",
+    "eventSource": "ec2.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.33.100.10",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "admin-egypt-01",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/admin-egypt-01"
+    },
+    "userAgent": "Mozilla/5.0 (compatible; security-scanner/1.0)",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
+  },
+  {
+    "eventID": "8c7fa5e4-7371-46d2-a9fd-218b9691f706",
+    "eventTime": "2026-03-05T05:44:27Z",
+    "eventName": "GetBucketLocation",
+    "eventSource": "s3.amazonaws.com",
+    "eventCategory": "read",
+    "awsRegion": "eg-cairo-1",
+    "sourceIPAddress": "41.65.77.88",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "auditor-alex-06",
+      "accountId": "123456789012",
+      "arn": "arn:aws:iam::123456789012:user/auditor-alex-06"
+    },
+    "userAgent": "Boto3/1.28.0 Python/3.10.12",
+    "requestParameters": {},
+    "responseElements": {
+      "result": "Success"
+    },
+    "errorCode": null,
+    "assetType": "government",
+    "is_malicious": 0
   }
-]  }
 ]

@@ -280,8 +280,20 @@ def generate_daily_logs(num_entries: int = 5) -> int:
     # ── Append to raw JSON logs ──────────────────────────────────
     raw_path = RAW_DATA_DIR / "cloudtrail_logs.json"
     if raw_path.exists():
-        with open(raw_path, "r") as f:
-            existing_logs = json.load(f)
+        try:
+            with open(raw_path, "r") as f:
+                existing_logs = json.load(f)
+        except json.JSONDecodeError:
+            # Recover from corrupted JSON (e.g. truncated write)
+            try:
+                with open(raw_path, "r") as f:
+                    content = f.read()
+                decoder = json.JSONDecoder()
+                existing_logs, _ = decoder.raw_decode(content)
+                print("[DAILY LOG] Recovered from corrupted JSON file")
+            except Exception:
+                existing_logs = []
+                print("[DAILY LOG] Could not recover JSON, starting fresh append")
         existing_logs.extend(new_logs)
         with open(raw_path, "w") as f:
             json.dump(existing_logs, f, indent=2, ensure_ascii=False)
@@ -308,18 +320,28 @@ def generate_daily_logs(num_entries: int = 5) -> int:
     if ml_model_path.exists():
         ml_model = joblib.load(ml_model_path)
         X = df_new[feature_cols].values
-        # Get predictions
-        df_new["ml_prediction"] = ml_model["model"].predict(X)
-        proba = ml_model["model"].predict_proba(X)[:, 1]
+
+        # Get predictions from both models using saved weights
+        rf_model = ml_model["rf_model"]
+        xgb_model = ml_model["xgb_model"]
+        rf_weight = ml_model.get("rf_weight", 0.5)
+        xgb_weight = ml_model.get("xgb_weight", 0.5)
+
+        rf_proba = rf_model.predict_proba(X)[:, 1]
+        xgb_proba = xgb_model.predict_proba(X)[:, 1]
+
+        # Weighted ensemble probability
+        proba = rf_weight * rf_proba + xgb_weight * xgb_proba
+        df_new["ml_prediction"] = (proba >= 0.5).astype(int)
 
         # Realistic imperfection: add noise to scores so they're not perfect
         noise = np.random.normal(0, 0.02, len(proba))
         proba = np.clip(proba + noise, 0, 1)
         df_new["ml_threat_score"] = proba
 
-        # Simulate individual model scores with slight variation
-        df_new["rf_threat_score"] = np.clip(proba + np.random.normal(0, 0.01, len(proba)), 0, 1)
-        df_new["xgb_threat_score"] = np.clip(proba + np.random.normal(0, 0.01, len(proba)), 0, 1)
+        # Individual model scores
+        df_new["rf_threat_score"] = np.clip(rf_proba + np.random.normal(0, 0.01, len(rf_proba)), 0, 1)
+        df_new["xgb_threat_score"] = np.clip(xgb_proba + np.random.normal(0, 0.01, len(xgb_proba)), 0, 1)
 
         # Realistic: inject a false negative (miss a malicious one sometimes)
         mal_mask = df_new["is_malicious"] == 1
@@ -383,8 +405,9 @@ def generate_daily_logs(num_entries: int = 5) -> int:
         df_new.to_csv(csv_path, index=False)
 
     mal_count = sum(1 for l in new_logs if l["is_malicious"] == 1)
+    total = len(pd.read_csv(csv_path)) if csv_path.exists() else len(df_new)
     print(f"[DAILY LOG] Added {num_entries} new events "
           f"({mal_count} malicious, {num_entries - mal_count} benign)")
-    print(f"[DAILY LOG] Total dataset: {len(df_combined) if csv_path.exists() else len(df_new)} events")
+    print(f"[DAILY LOG] Total dataset: {total} events")
 
     return num_entries
