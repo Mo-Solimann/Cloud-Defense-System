@@ -175,12 +175,31 @@ def main():
     print("━" * 60)
     evaluator = SystemEvaluator()
 
-    # ML evaluation
-    if "ml_prediction" in df.columns:
-        evaluator.evaluate_ml_detector(
-            df["is_malicious"].values,
-            df["ml_prediction"].values,
-            df["ml_threat_score"].values if "ml_threat_score" in df.columns else None,
+    # ML evaluation — use held-out TEST SET metrics from training,
+    # not full-dataset predictions (which inflate scores due to memorisation).
+    if hasattr(ml_detector, "training_metrics") and ml_detector.training_metrics:
+        ensemble_m = ml_detector.training_metrics.get("ensemble", {})
+        evaluator.report["ml_detection"] = {
+            "accuracy":  ensemble_m.get("accuracy", 0),
+            "precision": ensemble_m.get("precision", 0),
+            "recall":    ensemble_m.get("recall", 0),
+            "f1_score":  ensemble_m.get("f1_score", 0),
+            "roc_auc":   ensemble_m.get("roc_auc", 0),
+            "confusion_matrix": ensemble_m.get("confusion_matrix", []),
+        }
+        # Rebuild ROC curve from test probabilities if available
+        if "ml_threat_score" in df.columns:
+            from sklearn.metrics import roc_curve
+            fpr, tpr, _ = roc_curve(
+                df["is_malicious"].values,
+                df["ml_threat_score"].values,
+            )
+            evaluator.report["ml_detection"]["roc_curve"] = {
+                "fpr": fpr.tolist(), "tpr": tpr.tolist()
+            }
+        SystemEvaluator._print_metrics(
+            "ML Detection (Ensemble — Test Set)",
+            evaluator.report["ml_detection"],
         )
 
     # Anomaly evaluation
