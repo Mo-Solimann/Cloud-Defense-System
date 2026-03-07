@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from PIL import Image
 from pathlib import Path
 from datetime import datetime, date, timedelta
 
@@ -45,7 +46,7 @@ else:
 # ─── Page Configuration ─────────────────────────────────────────
 st.set_page_config(
     page_title="AI Cloud Defense — SOC",
-    page_icon=DASHBOARD_PAGE_ICON,
+    page_icon=Image.open(_LOGO_PATH) if _LOGO_PATH.exists() else DASHBOARD_PAGE_ICON,
     layout="wide",
     initial_sidebar_state="expanded",
 )
