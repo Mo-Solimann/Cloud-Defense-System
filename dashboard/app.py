@@ -18,6 +18,7 @@ Sections:
 """
 import sys
 import json
+import base64
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -31,6 +32,15 @@ from streamlit_autorefresh import st_autorefresh
 # Setup path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.settings import DASHBOARD_TITLE, DASHBOARD_PAGE_ICON, COLORS, REPORTS_DIR, PROCESSED_DATA_DIR
+
+# ── Load Anubis Logo ──────────────────────────────────────────────
+_LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "anubis_logo.png"
+if _LOGO_PATH.exists():
+    with open(_LOGO_PATH, "rb") as _f:
+        _LOGO_B64 = base64.b64encode(_f.read()).decode()
+    ANUBIS_LOGO_TAG = 'data:image/png;base64,' + _LOGO_B64
+else:
+    ANUBIS_LOGO_TAG = None  # fallback to emoji
 
 # ─── Page Configuration ─────────────────────────────────────────
 st.set_page_config(
@@ -53,9 +63,12 @@ def check_credentials():
         return True
 
     # Login form
-    st.markdown("""
+    _login_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" style="width:80px;height:auto;'
+                        f'filter:drop-shadow(0 0 12px rgba(255,215,0,0.4));">')\
+        if ANUBIS_LOGO_TAG else '<div style="font-size:3rem;">🛡️</div>'
+    st.markdown(f"""
     <div style="text-align:center; padding: 60px 0 20px 0;">
-        <div style="font-size: 3rem;">🛡️</div>
+        <div>{_login_logo_html}</div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem;
                     color: #00F0FF; letter-spacing: 3px; margin-top: 12px;">
             AI CLOUD DEFENSE SYSTEM
@@ -479,9 +492,12 @@ st.markdown("")
 
 # ── Sidebar ──────────────────────────────────────────────────
 with st.sidebar:
+    _sidebar_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" style="width:60px;height:auto;'
+                          f'filter:drop-shadow(0 0 10px rgba(255,215,0,0.35));">')\
+        if ANUBIS_LOGO_TAG else '<div style="font-size:2.5rem;">🛡️</div>'
     st.markdown(f"""
     <div style="text-align:center; padding: 20px 0;">
-        <div style="font-size: 2.5rem;">🛡️</div>
+        <div>{_sidebar_logo_html}</div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
                     color: {COLORS['accent']}; letter-spacing: 2px; margin-top: 8px;">
             AI CLOUD DEFENSE
