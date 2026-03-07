@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config.settings import DASHBOARD_TITLE, DASHBOARD_PAGE_ICON, COLORS, REPORTS_DIR, PROCESSED_DATA_DIR
 
 # ── Load Anubis Logo ──────────────────────────────────────────────
-_LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "anubis_logo.png"
+_LOGO_PATH = Path(__file__).resolve().parent.parent / "assets" / "anubis_logo_transparent.png"
 if _LOGO_PATH.exists():
     with open(_LOGO_PATH, "rb") as _f:
         _LOGO_B64 = base64.b64encode(_f.read()).decode()
