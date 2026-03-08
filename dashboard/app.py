@@ -696,23 +696,59 @@ with tab_overview:
             st.plotly_chart(fig, use_container_width=True)
 
     with col4:
-        st.markdown("#### 📊 Events by Category")
+        st.markdown("#### 🎯 The Kill Chain Radar (MITRE ATT&CK)")
         if "event_category_encoded" in filtered_df.columns:
-            cat_labels = {0: "Auth", 1: "Read", 2: "Write", 3: "Defense Evasion",
+            # MITRE Categories
+            cat_labels = {0: "Auth/Recon", 1: "Read/Access", 2: "Write/Execution", 3: "Defense Evasion",
                           4: "Persistence", 5: "Priv Escalation", 6: "Exfiltration",
                           7: "Lateral Movement", 8: "Resource Hijack", 9: "Impact"}
+            
+            # Map encoded categories to labels
             filtered_df["category_label"] = filtered_df["event_category_encoded"].map(cat_labels)
-            cat_counts = filtered_df["category_label"].value_counts().head(10)
-            fig = go.Figure(go.Bar(
-                x=cat_counts.values,
-                y=cat_counts.index,
-                orientation='h',
-                marker_color=COLORS["accent"],
-                marker_line=dict(color=COLORS["accent"], width=0.5),
+            
+            # Count ONLY malicious events for the radar to reflect actual attacks
+            if "is_malicious" in filtered_df.columns:
+                malicious_df = filtered_df[filtered_df["is_malicious"] == 1]
+                if not malicious_df.empty:
+                    cat_counts = malicious_df["category_label"].value_counts()
+                else:
+                    cat_counts = pd.Series(dtype=int) # Empty series if no malicious events
+            else:
+                 cat_counts = filtered_df["category_label"].value_counts()
+            
+            # Ensure all categories are present in the radar, even if count is 0
+            all_categories = list(cat_labels.values())
+            counts_dict = cat_counts.to_dict()
+            radar_values = [counts_dict.get(cat, 0) for cat in all_categories]
+            
+            # Construct the Radar Chart
+            fig = go.Figure()
+            fig.add_trace(go.Scatterpolar(
+                r=radar_values,
+                theta=all_categories,
+                fill='toself',
+                name='Current Attacks',
+                fillcolor='rgba(255, 0, 60, 0.2)',
+                line=dict(color=COLORS['critical'], width=2)
             ))
-            fig.update_layout(title="Event Category Frequency")
+            
+            # Determine radial axis max range for better scaling
+            max_val = max(radar_values) if radar_values else 10
+            range_max = max(5, int(max_val * 1.2)) # Ensure at least 5 or 20% above max
+
+            fig.update_layout(
+                polar=dict(
+                    bgcolor=COLORS["bg_primary"],
+                    angularaxis=dict(tickcolor=COLORS["text_secondary"], tickfont=dict(size=9)),
+                    radialaxis=dict(visible=True, range=[0, range_max], gridcolor=COLORS["border"], tickfont=dict(size=8, color=COLORS['text_secondary'])),
+                ),
+                showlegend=False,
+                margin=dict(l=40, r=40, t=20, b=40)
+            )
             fig = apply_theme(fig)
             st.plotly_chart(fig, use_container_width=True)
+            if "is_malicious" in filtered_df.columns and malicious_df.empty:
+                 st.info("No active malicious events matching filter parameters.")
 
 
 # ─── TAB 2: THREAT DETECTION ────────────────────────────────
