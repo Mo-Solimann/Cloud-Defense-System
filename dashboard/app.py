@@ -214,8 +214,13 @@ st.markdown(f"""
         border: 1px solid {COLORS['border']};
         padding: 4px;
         gap: 2px;
+        display: flex;
+        width: 100%;
     }}
     .stTabs [data-baseweb="tab"] {{
+        flex: 1;
+        display: flex;
+        justify-content: center;
         color: {COLORS['text_secondary']} !important;
         font-family: 'JetBrains Mono', monospace !important;
         font-size: 0.8rem !important;
