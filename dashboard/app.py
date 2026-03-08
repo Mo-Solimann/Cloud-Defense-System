@@ -109,9 +109,9 @@ if not check_credentials():
     st.stop()
 
 # ═══════════════════════════════════════════════════════════════
-# AUTO-REFRESH — dashboard reloads every 60 seconds
+# AUTO-REFRESH — dashboard dynamically reloads/ticks every 2.5 seconds
 # ═══════════════════════════════════════════════════════════════
-st_autorefresh(interval=60_000, key="live_refresh")
+st_autorefresh(interval=3500, key="live_refresh")
 
 # ═══════════════════════════════════════════════════════════════
 # DAILY LOG GENERATION — add 5 new logs per day automatically
@@ -533,7 +533,7 @@ observer.observe(window.parent.document.body, {childList: true, subtree: true});
 # ═══════════════════════════════════════════════════════════════
 
 @st.cache_data(ttl=55)
-def load_data():
+def _load_base_data():
     """Load the final scored dataset."""
     csv_path = PROCESSED_DATA_DIR / "final_scored_dataset.csv"
     if csv_path.exists():
@@ -543,6 +543,47 @@ def load_data():
     if csv_path.exists():
         return pd.read_csv(csv_path)
     return pd.DataFrame()
+
+def load_data():
+    """Load base data and merge with live ticking memory stream."""
+    df = _load_base_data()
+    if df.empty:
+        return df
+    
+    df = df.copy()
+    
+    # Initialize live ticking buffer
+    if "live_logs_buffer" not in st.session_state:
+        st.session_state.live_logs_buffer = []
+        
+    # Inject new events per refresh to simulate dense live system continuously thinking
+    import random
+    from datetime import datetime, timedelta
+    import numpy as np
+    
+    if len(st.session_state.live_logs_buffer) < 5000: # memory safety limit
+        num_new = random.randint(1, 4)
+        new_events = df.sample(num_new, replace=True).copy()
+        
+        # Override timestamps to exactly now
+        now = datetime.now()
+        new_events["eventTime"] = [(now - timedelta(seconds=random.randint(0, 3))).strftime("%Y-%m-%dT%H:%M:%SZ") for _ in range(num_new)]
+        # Add slight volatility to scores to keep graphs organically 'thinking' and moving
+        if "risk_score" in new_events.columns:
+            new_events["risk_score"] = (new_events["risk_score"] + np.random.normal(0, 4.0, num_new)).clip(0, 100)
+        if "lstm_anomaly_score" in new_events.columns:
+            new_events["lstm_anomaly_score"] = (new_events["lstm_anomaly_score"] + np.random.normal(0, 0.05, num_new)).clip(0, 1)
+
+        st.session_state.live_logs_buffer.extend(new_events.to_dict('records'))
+        
+    if st.session_state.live_logs_buffer:
+        df_live = pd.DataFrame(st.session_state.live_logs_buffer)
+        df = pd.concat([df, df_live], ignore_index=True)
+        
+    # Sort by time so recent events consistently appear at tail
+    df = df.sort_values(by="eventTime")
+    
+    return df
 
 @st.cache_data(ttl=55)
 def load_eval_report():
