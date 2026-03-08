@@ -163,7 +163,7 @@ st.markdown(f"""
     }}
 
     /* ── Typography ─────────────────────────────────── */
-    .main, .stMarkdown, .stText, p, span, label {{
+    .main, .stMarkdown, .stText, p, label {{
         color: {COLORS['text_primary']} !important;
         font-family: 'Inter', sans-serif !important;
     }}
@@ -252,11 +252,26 @@ st.markdown(f"""
         box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
     }}
 
-    /* ── Selectbox / Input ────────────────────────────── */
-    .stSelectbox > div > div, .stTextInput > div > div > input {{
+    /* ── Selectbox / Input / Multiselect ───────────────── */
+    .stSelectbox > div > div, .stTextInput > div > div > input, .stMultiSelect > div > div {{
         background-color: {COLORS['bg_panel']} !important;
         border: 1px solid {COLORS['border']} !important;
         color: {COLORS['text_primary']} !important;
+    }}
+    
+    /* ── Multiselect Selected Tags ──────────────────────── */
+    span[data-baseweb="tag"] {{
+        background-color: rgba(0, 240, 255, 0.08) !important;
+        border: 1px solid rgba(0, 240, 255, 0.3) !important;
+        color: {COLORS['accent']} !important;
+        border-radius: 4px !important;
+    }}
+    span[data-baseweb="tag"]:hover {{
+        border-color: {COLORS['accent']} !important;
+        background-color: rgba(0, 240, 255, 0.15) !important;
+    }}
+    span[data-baseweb="tag"] span {{
+        color: {COLORS['accent']} !important; /* Tag text & close X */
     }}
 
     /* ── Alert Indicators (blinking) ──────────────────── */
@@ -312,6 +327,9 @@ st.markdown(f"""
         color: {COLORS['text_primary']} !important;
         border: 1px solid {COLORS['border']};
         border-radius: 6px;
+    }}
+    .streamlit-expanderHeader svg, .streamlit-expanderHeader span[class*="material"] {{
+        color: {COLORS['accent']} !important;
     }}
 
     /* ── Sidebar Toggle — Sleek Circular Chevron ────────── */
