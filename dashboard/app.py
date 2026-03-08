@@ -416,7 +416,7 @@ st.markdown(f"""
         border-radius: 4px;
         padding: 10px;
         line-height: 1.6;
-        height: 180px;
+        height: 400px !important;
         overflow-y: auto;
         color: {COLORS['text_primary']};
         margin-top: 15px;
@@ -450,7 +450,7 @@ st.markdown(f"""
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
         line-height: 1.6;
-        max-height: 400px;
+        height: 400px !important;
         overflow-y: auto;
         color: {COLORS['text_primary']};
     }}
@@ -675,28 +675,47 @@ def load_data():
     df = df.copy()
     
     # Initialize live ticking buffer
-    if "live_logs_buffer" not in st.session_state:
+    if "live_logs_buffer" not in st.session_state or st.session_state.get("buffer_version", 0) < 3:
         st.session_state.live_logs_buffer = []
+        from datetime import datetime
+        st.session_state.last_batch_time = datetime.min
+        st.session_state.buffer_version = 3
         
-    # Inject new events per refresh to simulate dense live system continuously thinking
     import random
     from datetime import datetime, timedelta
     import numpy as np
     
-    if len(st.session_state.live_logs_buffer) < 5000: # memory safety limit
-        num_new = random.randint(1, 4)
-        new_events = df.sample(num_new, replace=True).copy()
+    now = datetime.now()
+    # As requested: Reset the buffer and add exactly 70 diverse logs every 30 seconds!
+    if (now - st.session_state.last_batch_time).total_seconds() >= 30:
+        num_new = 70
+        
+        # Ensure a healthy mix by specifically sampling from different risk bands
+        high_critical = df[df["risk_band"].isin(["HIGH", "CRITICAL"])].copy()
+        med_low = df[df["risk_band"].isin(["MEDIUM", "LOW"])].copy()
+        
+        if not high_critical.empty and not med_low.empty:
+            batch_threats = high_critical.sample(35, replace=True)
+            batch_normal = med_low.sample(35, replace=True)
+            new_events = pd.concat([batch_threats, batch_normal])
+        else:
+            new_events = df.sample(num_new, replace=True).copy()
+            
+        # Shuffle
+        new_events = new_events.sample(frac=1).reset_index(drop=True)
         
         # Override timestamps to exactly now
-        now = datetime.now()
-        new_events["eventTime"] = [(now - timedelta(seconds=random.randint(0, 3))).strftime("%Y-%m-%dT%H:%M:%SZ") for _ in range(num_new)]
-        # Add slight volatility to scores to keep graphs organically 'thinking' and moving
+        new_events["eventTime"] = [(now - timedelta(seconds=random.randint(0, 29))).strftime("%Y-%m-%dT%H:%M:%SZ") for _ in range(num_new)]
+        
+        # Add slight volatility to scores to keep charts organic
         if "risk_score" in new_events.columns:
             new_events["risk_score"] = (new_events["risk_score"] + np.random.normal(0, 4.0, num_new)).clip(0, 100)
         if "lstm_anomaly_score" in new_events.columns:
             new_events["lstm_anomaly_score"] = (new_events["lstm_anomaly_score"] + np.random.normal(0, 0.05, num_new)).clip(0, 1)
 
-        st.session_state.live_logs_buffer.extend(new_events.to_dict('records'))
+        # WIPE old logs and REPLACE with the fresh batch to banish duplicate buildup natively
+        st.session_state.live_logs_buffer = new_events.to_dict('records')
+        st.session_state.last_batch_time = now
         
     if st.session_state.live_logs_buffer:
         df_live = pd.DataFrame(st.session_state.live_logs_buffer)
@@ -932,15 +951,16 @@ with tab_overview:
         )
         # Terminal-style threat feed with dynamic timestamps
         if "ml_prediction" in filtered_df.columns:
-            threats_df = filtered_df[filtered_df["ml_prediction"] == 1].head(25)
+            # Sort by eventTime descending to get the most recent threats, then take top 25
+            threats_df = filtered_df[filtered_df["ml_prediction"] == 1].sort_values(by="eventTime", ascending=False).head(25)
             feed_lines = []
             now = datetime.now()
             for i, (_, row) in enumerate(threats_df.iterrows()):
                 risk_class = "threat" if row.get("risk_band") == "CRITICAL" else \
                              "warning" if row.get("risk_band") == "HIGH" else "info"
-                # Show a dynamic-looking recent timestamp
-                offset_min = i * 3 + int(row.get("risk_score", 0)) % 7
-                entry_time = now - timedelta(minutes=offset_min)
+                # Show dynamic-looking timestamp that strictly decreases so latest is top
+                offset_sec = i * 15 + int(row.get("risk_score", 0)) % 10
+                entry_time = now - timedelta(seconds=offset_sec)
                 ts_str = entry_time.strftime("%H:%M:%S")
                 feed_lines.append(
                     f'<span class="normal">[{ts_str}]</span> '
@@ -969,7 +989,7 @@ with tab_overview:
             unsafe_allow_html=True
         )
         if "ml_prediction" in filtered_df.columns:
-            soar_df = filtered_df[(filtered_df["ml_prediction"] == 1) & (filtered_df["risk_band"].isin(["CRITICAL", "HIGH"]))].head(15)
+            soar_df = filtered_df[(filtered_df["ml_prediction"] == 1) & (filtered_df["risk_band"].isin(["CRITICAL", "HIGH"]))].sort_values(by="eventTime", ascending=False).head(15)
             soar_lines = []
             import random
             
@@ -978,7 +998,7 @@ with tab_overview:
                 ip = row.get("source_ip", "UnknownIP")
                 user = row.get("user_name", "UnknownUser")
                 
-                offset_sec = i * 2 + int(row.get("risk_score", 0)) % 5
+                offset_sec = i * 12 + int(row.get("risk_score", 0)) % 8
                 exec_time = now - timedelta(seconds=offset_sec)
                 ts_str = exec_time.strftime("%H:%M:%S")
                 
@@ -1040,9 +1060,9 @@ with tab_overview:
             soar_metrics_df = filtered_df[(filtered_df["ml_prediction"] == 1) & (filtered_df["risk_band"].isin(["CRITICAL", "HIGH"]))].copy()
             
             if not soar_metrics_df.empty:
-                # Add a simulated action type for each blocked event
-                np.random.seed(42) # lock seed so categories don't frantically jump on redraw, only counts
-                soar_metrics_df["soar_action"] = np.random.choice(
+                # Use isolated random state so it doesn't affect global np.random and break dataframe sampling
+                rng = np.random.RandomState(42)
+                soar_metrics_df["soar_action"] = rng.choice(
                     ["Revoke STS Token", "AWS WAF Block", "Isolate Security Group", "Lock IAM Profile"],
                     size=len(soar_metrics_df),
                     p=[0.25, 0.40, 0.20, 0.15]
