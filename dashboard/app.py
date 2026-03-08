@@ -920,8 +920,6 @@ with tab_overview:
                 st.info("No mitigations executed in current filter")
         else:
             st.info("System initializing SOAR tracking metrics...")
-        else:
-            st.info("No evaluation report found. Run `python main.py` first.")
 
     # Risk Distribution & Event Category
     col3, col4 = st.columns(2)
