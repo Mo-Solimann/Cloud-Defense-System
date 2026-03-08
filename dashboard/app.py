@@ -159,7 +159,7 @@ def check_credentials():
     <div style="text-align:center; padding: 100px 0 40px 0;">
         <div>{_login_logo_html}</div>
         <div class="auth-title">
-            TUT <span>CLOUD DEFENSE</span>
+            <span style="color: #FFD700;">TUT</span> <span>CLOUD DEFENSE</span>
         </div>
         <div style="font-size: 0.75rem; color: #475569;
                     letter-spacing: 3px; margin-top: 12px; font-family: 'Inter', sans-serif;">
