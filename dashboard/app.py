@@ -141,7 +141,7 @@ if _should_generate_today():
 # ═══════════════════════════════════════════════════════════════
 st.markdown(f"""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap');
 
     /* ── Base Theme ─────────────────────────────────── */
     .main {{ background-color: {COLORS['bg_primary']}; }}
@@ -228,6 +228,22 @@ st.markdown(f"""
         color: {COLORS['accent']} !important;
         border-bottom: 2px solid {COLORS['accent']} !important;
     }}
+
+    /* ── Sleek Material Icons for Tabs ───────────────── */
+    .stTabs [data-baseweb="tab"] p::before {{
+        font-family: 'Material Symbols Outlined';
+        font-weight: 300;
+        font-size: 1.3rem;
+        vertical-align: middle;
+        margin-right: 8px;
+    }}
+    .stTabs [data-baseweb="tab"]:nth-child(1) p::before {{ content: 'grid_view'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(2) p::before {{ content: 'security'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(3) p::before {{ content: 'troubleshoot'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(4) p::before {{ content: 'settings_suggest'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(5) p::before {{ content: 'local_fire_department'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(6) p::before {{ content: 'account_balance'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(7) p::before {{ content: 'description'; }}
 
     /* ── DataFrames ──────────────────────────────────── */
     .stDataFrame, [data-testid="stDataFrame"] {{
@@ -349,6 +365,17 @@ st.markdown(f"""
         color: {COLORS['text_primary']} !important;
         border: 1px solid {COLORS['border']};
         border-radius: 6px;
+        position: relative;
+    }}
+    /* Replace specific emojis with material icons based on title text in expander */
+    .sidebar [data-testid="stExpander"]:nth-of-type(1) .streamlit-expanderHeader p::before {{
+        content: 'schedule'; font-family: 'Material Symbols Outlined'; margin-right: 10px; font-weight: 300; font-size: 1.25rem; vertical-align: middle; color: {COLORS['accent']};
+    }}
+    .sidebar [data-testid="stExpander"]:nth-of-type(2) .streamlit-expanderHeader p::before {{
+        content: 'warning'; font-family: 'Material Symbols Outlined'; margin-right: 10px; font-weight: 300; font-size: 1.25rem; vertical-align: middle; color: {COLORS['accent']};
+    }}
+    .sidebar [data-testid="stExpander"]:nth-of-type(3) .streamlit-expanderHeader p::before {{
+        content: 'public'; font-family: 'Material Symbols Outlined'; margin-right: 10px; font-weight: 300; font-size: 1.25rem; vertical-align: middle; color: {COLORS['accent']};
     }}
     .streamlit-expanderHeader svg, .streamlit-expanderHeader span[class*="material"] {{
         color: {COLORS['accent']} !important;
@@ -624,17 +651,17 @@ with st.sidebar:
         st.markdown(f"**Known Threats:** <span style='color:{COLORS['critical']}'>{mal}</span>",
                     unsafe_allow_html=True)
     st.markdown("---")
-    st.markdown("##### 🎛️ TACTICAL FILTERS")
+    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align: middle; color: #00F0FF; margin-right: 6px; font-size: 1.3rem;">tune</span> TACTICAL FILTERS''', unsafe_allow_html=True)
     
-    with st.expander("⏳ TIME WINDOW", expanded=True):
+    with st.expander("TIME WINDOW", expanded=True):
         time_filter = st.selectbox("Hours to Scan", ["Last 1 Hour", "Last 24 Hours", "Last 7 Days (Forensics)"], index=1)
         
-    with st.expander("🔥 THREAT LEVEL", expanded=True):
+    with st.expander("THREAT LEVEL", expanded=True):
         risk_filter = st.multiselect("Risk Level",
                                       ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
                                       default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
         
-    with st.expander("🏛️ ASSETS & GEO", expanded=False):
+    with st.expander("ASSETS & GEO", expanded=False):
         asset_filter = st.multiselect("Targeted Assets", df["asset_type"].unique().tolist(),
                                        default=df["asset_type"].unique().tolist())
         if "aws_region" in df.columns:
@@ -655,7 +682,7 @@ if "aws_region" in df.columns and region_filter is not None:
 # HEADER METRICS
 # ═══════════════════════════════════════════════════════════════
 
-st.markdown(f"## ⚡ THREAT INTELLIGENCE OVERVIEW")
+st.markdown(f'''## <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 8px; font-size: 2.2rem; color: {COLORS["accent"]};">bolt</span> THREAT INTELLIGENCE OVERVIEW''', unsafe_allow_html=True)
 
 c1, c2, c3, c4, c5, c6 = st.columns(6)
 
@@ -685,8 +712,8 @@ st.markdown("---")
 # ═══════════════════════════════════════════════════════════════
 
 tab_overview, tab_threats, tab_anomaly, tab_misconfig, tab_risk, tab_sovereignty, tab_reports = st.tabs([
-    "📊 OVERVIEW", "🎯 THREATS", "🧠 ANOMALIES",
-    "⚙️ MISCONFIG", "🔥 RISK MATRIX", "🏛️ SOVEREIGNTY", "📋 REPORTS"
+    "OVERVIEW", "THREATS", "ANOMALIES",
+    "MISCONFIG", "RISK MATRIX", "SOVEREIGNTY", "REPORTS"
 ])
 
 # ─── TAB 1: OVERVIEW ────────────────────────────────────────
@@ -695,7 +722,7 @@ with tab_overview:
 
     with col1:
         st.markdown(
-            f'#### 📡 Live Threat Feed '
+            f'#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:{COLORS["accent"]};">podcasts</span> Live Threat Feed '
             f'<span style="font-size:0.7rem; color:{COLORS["success"]}; '
             f'animation: blink-critical 2s ease-in-out infinite;">● LIVE</span>',
             unsafe_allow_html=True
@@ -731,7 +758,7 @@ with tab_overview:
                 st.info("No threats detected in current filter")
 
     with col2:
-        st.markdown("#### 📈 Detection Engine Performance")
+        st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">monitoring</span> Detection Engine Performance''', unsafe_allow_html=True)
         if eval_report:
             perf_data = []
             for engine_name in ["ml_detection", "anomaly_detection", "lstm_detection", "combined_detection"]:
@@ -777,7 +804,7 @@ with tab_overview:
     col3, col4 = st.columns(2)
     with col3:
         if "risk_band" in filtered_df.columns:
-            st.markdown("#### 🎯 Risk Distribution")
+            st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">pie_chart</span> Risk Distribution''', unsafe_allow_html=True)
             risk_counts = filtered_df["risk_band"].value_counts()
             color_map = {
                 "CRITICAL": COLORS["critical"],
@@ -798,7 +825,7 @@ with tab_overview:
             st.plotly_chart(fig, use_container_width=True)
 
     with col4:
-        st.markdown("#### 🎯 The Kill Chain Radar (MITRE ATT&CK)")
+        st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">my_location</span> The Kill Chain Radar (MITRE ATT&CK)''', unsafe_allow_html=True)
         if "event_category_encoded" in filtered_df.columns:
             # MITRE Categories
             cat_labels = {0: "Auth/Recon", 1: "Read/Access", 2: "Write/Execution", 3: "Defense Evasion",
@@ -855,7 +882,7 @@ with tab_overview:
 
 # ─── TAB 2: THREAT DETECTION ────────────────────────────────
 with tab_threats:
-    st.markdown("#### 🎯 AI Threat Detection Analysis")
+    st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">security</span> AI Threat Detection Analysis''', unsafe_allow_html=True)
 
     if "ml_threat_score" in filtered_df.columns:
         t1, t2 = st.columns(2)
@@ -884,7 +911,7 @@ with tab_threats:
 
         with t2:
             # Top threats table
-            st.markdown("##### 🔴 Top 15 Highest Risk Events")
+            st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#FF003C;">error</span> Top 15 Highest Risk Events''', unsafe_allow_html=True)
             if "risk_score" in filtered_df.columns:
                 top = filtered_df.nlargest(15, "risk_score")[
                     ["event_name", "user_name", "source_ip", "risk_score", "risk_band", "asset_type"]
@@ -895,7 +922,7 @@ with tab_threats:
         if eval_report and "ml_detection" in eval_report:
             roc_data = eval_report["ml_detection"].get("roc_curve")
             if roc_data:
-                st.markdown("##### 📈 ROC Curve — ML Ensemble")
+                st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">show_chart</span> ROC Curve — ML Ensemble''', unsafe_allow_html=True)
                 fig = go.Figure()
                 fig.add_trace(go.Scatter(
                     x=roc_data["fpr"], y=roc_data["tpr"],
@@ -921,7 +948,7 @@ with tab_threats:
 
 # ─── TAB 3: ANOMALY DETECTION ───────────────────────────────
 with tab_anomaly:
-    st.markdown("#### 🧠 Anomaly Detection Analysis")
+    st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">troubleshoot</span> Anomaly Detection Analysis''', unsafe_allow_html=True)
 
     a1, a2 = st.columns(2)
 
@@ -992,7 +1019,7 @@ with tab_anomaly:
 
 # ─── TAB 4: MISCONFIGURATION PANEL ──────────────────────────
 with tab_misconfig:
-    st.markdown("#### ⚙️ Cloud Configuration Security Scanner")
+    st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">settings_suggest</span> Cloud Configuration Security Scanner''', unsafe_allow_html=True)
 
     findings, summary = load_misconfig_findings()
 
@@ -1041,7 +1068,7 @@ with tab_misconfig:
             st.plotly_chart(fig, use_container_width=True)
 
     # Detailed findings table
-    st.markdown("##### 📋 Detailed Findings")
+    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">list_alt</span> Detailed Findings''', unsafe_allow_html=True)
     if findings:
         findings_df = pd.DataFrame(findings)
         display_cols = ["severity", "finding_type", "policy_name", "description"]
@@ -1055,7 +1082,7 @@ with tab_misconfig:
 
 # ─── TAB 5: RISK HEATMAP ────────────────────────────────────
 with tab_risk:
-    st.markdown("#### 🔥 Risk Score Heatmap")
+    st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">local_fire_department</span> Risk Score Heatmap''', unsafe_allow_html=True)
 
     if "risk_score" in filtered_df.columns:
         r1, r2 = st.columns(2)
@@ -1119,7 +1146,7 @@ with tab_risk:
 
             # Radar chart: Top risk factors
             if "severity_component" in filtered_df.columns:
-                st.markdown("##### 🎯 Average Risk Components")
+                st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">radar</span> Average Risk Components''', unsafe_allow_html=True)
                 avg_components = {
                     "Severity": filtered_df["severity_component"].mean(),
                     "Impact": filtered_df["impact_component"].mean(),
@@ -1149,7 +1176,7 @@ with tab_risk:
 
 # ─── TAB 6: SOVEREIGNTY ─────────────────────────────────────
 with tab_sovereignty:
-    st.markdown("#### 🏛️ Egyptian Data Sovereignty Monitor")
+    st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">account_balance</span> Egyptian Data Sovereignty Monitor''', unsafe_allow_html=True)
 
     if "sovereignty_compliant" in filtered_df.columns:
         s1, s2, s3 = st.columns(3)
@@ -1172,7 +1199,7 @@ with tab_sovereignty:
         sc1, sc2 = st.columns(2)
         with sc1:
             # Region distribution
-            st.markdown("##### 🌍 Activity by Region")
+            st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">public</span> Activity by Region''', unsafe_allow_html=True)
             region_counts = filtered_df["aws_region"].value_counts()
             colors = [COLORS["success"] if r in ["eg-cairo-1", "eg-cairo-2"] else COLORS["critical"]
                       for r in region_counts.index]
@@ -1186,7 +1213,7 @@ with tab_sovereignty:
 
         with sc2:
             # Non-compliant events detail
-            st.markdown("##### ⚠️ Sovereignty Violation Details")
+            st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#FF003C;">warning</span> Sovereignty Violation Details''', unsafe_allow_html=True)
             violations = filtered_df[filtered_df["sovereignty_compliant"] == 0]
             if len(violations) > 0:
                 viol_summary = violations.groupby(["aws_region", "asset_type"]).size().reset_index(name="count")
@@ -1203,10 +1230,10 @@ with tab_sovereignty:
 
 # ─── TAB 7: REPORTS ──────────────────────────────────────────
 with tab_reports:
-    st.markdown("#### 📋 Report Generation & Export")
+    st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">description</span> Report Generation & Export''', unsafe_allow_html=True)
 
     # Incident Timeline
-    st.markdown("##### 📅 Incident Timeline")
+    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">timeline</span> Incident Timeline''', unsafe_allow_html=True)
     if "ml_prediction" in filtered_df.columns and "hour_of_day" in filtered_df.columns:
         timeline = filtered_df.groupby("hour_of_day").agg(
             total_events=("event_name", "count"),
@@ -1238,7 +1265,7 @@ with tab_reports:
         st.plotly_chart(fig, use_container_width=True)
 
     # Export buttons
-    st.markdown("##### 📥 Export Forensic Package")
+    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">download</span> Export Forensic Package''', unsafe_allow_html=True)
     exp1, exp2, exp3 = st.columns(3)
     with exp1:
         csv_data = filtered_df.to_csv(index=False)
@@ -1268,7 +1295,7 @@ with tab_reports:
             )
 
     # Alert details
-    st.markdown("##### 🔍 Alert Details — Interactive Explorer")
+    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">search</span> Alert Details — Interactive Explorer''', unsafe_allow_html=True)
     if "risk_score" in filtered_df.columns:
         display_cols = ["event_name", "user_name", "source_ip", "aws_region",
                         "asset_type", "risk_score", "risk_band", "ml_threat_score",
