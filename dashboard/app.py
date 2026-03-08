@@ -932,8 +932,6 @@ with tab_overview:
                 
                 fig.update_layout(
                     title_text=f"Total Mitigations: {len(soar_metrics_df)}",
-                    title_x=0.5,
-                    title_y=0.48,
                     title_font=dict(size=14, color=COLORS["text_primary"]),
                     annotations=[dict(text="SOAR<br>ACTIONS", x=0.5, y=0.5, font_size=12, showarrow=False, font_color=COLORS["text_secondary"])]
                 )
