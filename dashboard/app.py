@@ -534,14 +534,22 @@ with st.sidebar:
         st.markdown(f"**Known Threats:** <span style='color:{COLORS['critical']}'>{mal}</span>",
                     unsafe_allow_html=True)
 
-    st.markdown("---")
-    st.markdown("##### 🎯 FILTERS")
+
+# ═══════════════════════════════════════════════════════════════
+# GLOBAL FILTERS (Top Command Bar)
+# ═══════════════════════════════════════════════════════════════
+st.markdown("### 🎛️ GLOBAL THREAT FILTERS")
+f1, f2, f3 = st.columns(3)
+with f1:
+    time_filter = st.selectbox("Time Window", ["Last 1 Hour", "Last 24 Hours", "Last 7 Days (Forensics)"], index=1)
+with f2:
     risk_filter = st.multiselect("Risk Level",
                                   ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
                                   default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
-
-    asset_filter = st.multiselect("Asset Type", df["asset_type"].unique().tolist(),
+with f3:
+    asset_filter = st.multiselect("Targeted Assets", df["asset_type"].unique().tolist(),
                                    default=df["asset_type"].unique().tolist())
+st.markdown("---")
 
 # Apply filters
 filtered_df = df.copy()
