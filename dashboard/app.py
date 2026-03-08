@@ -938,9 +938,6 @@ with tab_overview:
                 
                 fig = apply_theme(fig)
                 st.plotly_chart(fig, use_container_width=True)
-                st.caption(
-                    "⚡ *Distribution of automated countermeasures deployed by the SOAR engine across current view.*"
-                )
             else:
                 st.info("No mitigations executed in current filter")
         else:
