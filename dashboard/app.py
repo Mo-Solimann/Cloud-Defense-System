@@ -145,9 +145,16 @@ def check_credentials():
         transition: all 0.2s ease !important;
         margin-top: 5px !important;
     }
-    div[data-testid="stForm"] div[data-testid="stFormSubmitButton"] button:hover {
+    div[data-testid="stFormSubmitButton"] button:hover {
         background-color: rgba(255, 255, 255, 0.15) !important;
         border-color: rgba(255, 215, 0, 0.5) !important;
+    }
+    div[data-testid="InputInstructions"], 
+    div[data-testid="stFormSubmitInstructions"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        height: 0 !important;
     }
     </style>
     """, unsafe_allow_html=True)
