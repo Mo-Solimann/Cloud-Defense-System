@@ -430,7 +430,35 @@ function replaceSidebarIcons() {
         }
     });
 }
+function updateLiveClock() {
+    var doc = window.parent.document;
+    var clockElement = doc.getElementById('live-clock');
+    if (clockElement) {
+        var now = new Date();
+        var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        
+        var dayName = days[now.getDay()];
+        var monthName = months[now.getMonth()];
+        var day = now.getDate();
+        var year = now.getFullYear();
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var seconds = now.getSeconds();
+        var ampm = hours >= 12 ? 'PM' : 'AM';
+        
+        hours = hours % 12;
+        hours = hours ? hours : 12; // the hour '0' should be '12'
+        var minsStr = minutes < 10 ? '0' + minutes : minutes;
+        var secsStr = seconds < 10 ? '0' + seconds : seconds;
+        
+        var finalStr = dayName + ', ' + monthName + ' ' + day + ', ' + year + ' • ' + (hours < 10 ? '0'+hours : hours) + ':' + minsStr + ':' + secsStr + ' ' + ampm;
+        clockElement.innerHTML = finalStr;
+    }
+}
 replaceSidebarIcons();
+setInterval(updateLiveClock, 1000);
+updateLiveClock();
 var observer = new MutationObserver(function() { replaceSidebarIcons(); });
 observer.observe(window.parent.document.body, {childList: true, subtree: true});
 </script>
@@ -514,7 +542,7 @@ with h_col1:
                 unsafe_allow_html=True)
 with h_col2:
     st.markdown(f"""
-        <div style="text-align: right; float: right;
+        <div id="live-clock" style="text-align: right; float: right;
                     background: {COLORS['bg_panel']};
                     border: 1px solid {COLORS['border']};
                     border-radius: 8px; padding: 6px 14px;
