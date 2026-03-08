@@ -64,7 +64,7 @@ def check_credentials():
         return True
 
     # Login form
-    _login_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" style="width:80px;height:auto;'
+    _login_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" style="width:140px;height:auto;'
                         f'filter:drop-shadow(0 0 12px rgba(255,215,0,0.4));">')\
         if ANUBIS_LOGO_TAG else '<div style="font-size:3rem;">🛡️</div>'
     st.markdown(f"""
@@ -72,7 +72,7 @@ def check_credentials():
         <div>{_login_logo_html}</div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.4rem;
                     color: #00F0FF; letter-spacing: 3px; margin-top: 12px;">
-            AI CLOUD DEFENSE SYSTEM
+            TUT CLOUD DEFENSE SYSTEM
         </div>
         <div style="font-size: 0.8rem; color: #8892A0;
                     letter-spacing: 2px; margin-top: 8px;">
@@ -717,7 +717,7 @@ st.markdown("<br>", unsafe_allow_html=True)
 
 # ── Sidebar ──────────────────────────────────────────────────
 with st.sidebar:
-    _sidebar_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" style="width:60px;height:auto;'
+    _sidebar_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" style="width:110px;height:auto;'
                           f'filter:drop-shadow(0 0 10px rgba(255,215,0,0.35));">')\
         if ANUBIS_LOGO_TAG else '<div style="font-size:2.5rem;">🛡️</div>'
     st.markdown(f"""
@@ -725,7 +725,7 @@ with st.sidebar:
         <div>{_sidebar_logo_html}</div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem;
                     color: {COLORS['accent']}; letter-spacing: 2px; margin-top: 8px;">
-            AI CLOUD DEFENSE
+            TUT CLOUD DEFENSE
         </div>
         <div style="font-size: 0.7rem; color: {COLORS['text_secondary']};
                     letter-spacing: 1px; margin-top: 4px;">
