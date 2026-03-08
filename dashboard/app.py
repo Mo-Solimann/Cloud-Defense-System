@@ -95,23 +95,45 @@ def check_credentials():
         padding: 20px 30px 25px 30px !important;
         box-shadow: none !important;
     }
-    div[data-testid="stForm"] input {
+    div[data-testid="stForm"] div[data-baseweb="input"] {
         background-color: rgba(255, 255, 255, 0.05) !important;
         border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        color: #E2E8F0 !important;
         border-radius: 30px !important;
-        padding: 16px 20px !important;
         transition: all 0.2s ease !important;
-        font-family: 'Inter', sans-serif !important;
         margin-bottom: 5px !important;
-        font-size: 0.95rem !important;
+        overflow: hidden !important;
     }
-    div[data-testid="stForm"] input:focus {
+    div[data-testid="stForm"] div[data-baseweb="input"]:focus-within {
         border-color: rgba(255, 215, 0, 0.5) !important;
         background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    div[data-testid="stForm"] input {
+        background-color: transparent !important;
+        border: none !important;
+        color: #E2E8F0 !important;
+        padding: 16px 20px !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 0.95rem !important;
         box-shadow: none !important;
     }
-    div[data-testid="stForm"] button {
+    div[data-testid="stForm"] input:focus {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    div[data-testid="stForm"] div[data-baseweb="input"] button {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 15px !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+    div[data-testid="stForm"] div[data-baseweb="input"] button:hover {
+        background: transparent !important;
+        border: none !important;
+        opacity: 0.8 !important;
+    }
+    div[data-testid="stForm"] div[data-testid="stFormSubmitButton"] button {
         background-color: rgba(255, 255, 255, 0.1) !important;
         border: 1px solid rgba(255, 255, 255, 0.15) !important;
         color: #FFFFFF !important;
@@ -123,7 +145,7 @@ def check_credentials():
         transition: all 0.2s ease !important;
         margin-top: 5px !important;
     }
-    div[data-testid="stForm"] button:hover {
+    div[data-testid="stForm"] div[data-testid="stFormSubmitButton"] button:hover {
         background-color: rgba(255, 255, 255, 0.15) !important;
         border-color: rgba(255, 215, 0, 0.5) !important;
     }
