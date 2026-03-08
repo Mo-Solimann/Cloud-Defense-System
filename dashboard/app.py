@@ -147,7 +147,16 @@ st.markdown(f"""
     .main {{ background-color: {COLORS['bg_primary']}; }}
     .stApp {{ background-color: {COLORS['bg_primary']}; }}
     section[data-testid="stSidebar"] {{ background-color: #080C10; border-right: 1px solid {COLORS['border']}; }}
-    header[data-testid="stHeader"] {{ background-color: {COLORS['bg_primary']}; }}
+    
+    /* ── Maximize Screen Real Estate ────────────────── */
+    [data-testid="block-container"] {{
+        padding-top: 2rem !important; /* Forces the content up */
+        padding-bottom: 2rem !important;
+    }}
+    header[data-testid="stHeader"] {{
+        background-color: transparent !important; /* Hide defaults */
+        height: 0px !important; /* Collapse header height */
+    }}
 
     /* ── Grid Overlay Effect ────────────────────────── */
     .main::before {{
