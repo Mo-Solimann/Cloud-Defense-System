@@ -831,6 +831,7 @@ with tab_overview:
             else:
                 st.info("No threats detected in current filter")
                 
+    with col2:
         # ─── ACTIVE SOAR PLAYBOOK ──────────────────────────────
         st.markdown(
             f'#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:{COLORS["critical"]};">local_police</span> SOAR Auto-Mitigation '
@@ -878,8 +879,7 @@ with tab_overview:
             else:
                 st.markdown('<div class="soar-feed" style="text-align:center; opacity:0.5; padding-top:40px;">No high-risk events requiring auto-mitigation.</div>', unsafe_allow_html=True)
 
-    with col2:
-        st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">donut_large</span> SOAR Mitigation Distribution''', unsafe_allow_html=True)
+        st.markdown('''<br>#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">donut_large</span> SOAR Mitigation Distribution''', unsafe_allow_html=True)
         if "ml_prediction" in filtered_df.columns:
             soar_metrics_df = filtered_df[(filtered_df["ml_prediction"] == 1) & (filtered_df["risk_band"].isin(["CRITICAL", "HIGH"]))].copy()
             
