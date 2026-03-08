@@ -504,10 +504,27 @@ if df.empty:
     st.error("⚠️ No data found. Run the pipeline first: `python main.py`")
     st.stop()
 
-# ── Classification Banner ────────────────────────────────────
-st.markdown('<div class="classification-banner">⬛ CLASSIFIED — EGYPTIAN NATIONAL CYBER DEFENSE SYSTEM ⬛</div>',
-            unsafe_allow_html=True)
-st.markdown("")
+# ── Command Center Header ────────────────────────────────────
+now = datetime.now()
+time_str = now.strftime(f"%a, %b {now.day}, %Y • %I:%M %p")
+
+h_col1, h_col2 = st.columns([3, 1])
+with h_col1:
+    st.markdown('<div class="classification-banner">⬛ CLASSIFIED — EGYPTIAN NATIONAL CYBER DEFENSE SYSTEM ⬛</div>',
+                unsafe_allow_html=True)
+with h_col2:
+    st.markdown(f"""
+        <div style="text-align: right; float: right;
+                    background: {COLORS['bg_panel']};
+                    border: 1px solid {COLORS['border']};
+                    border-radius: 8px; padding: 6px 14px;
+                    font-family: 'Inter', sans-serif; font-size: 0.85rem;
+                    color: {COLORS['text_secondary']}; letter-spacing: 0.5px;
+                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+            {time_str}
+        </div>
+        """, unsafe_allow_html=True)
+st.markdown("<br>", unsafe_allow_html=True)
 
 # ── Sidebar ──────────────────────────────────────────────────
 with st.sidebar:
