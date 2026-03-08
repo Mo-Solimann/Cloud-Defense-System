@@ -533,29 +533,33 @@ with st.sidebar:
         mal = int(df["is_malicious"].sum())
         st.markdown(f"**Known Threats:** <span style='color:{COLORS['critical']}'>{mal}</span>",
                     unsafe_allow_html=True)
-
-
-# ═══════════════════════════════════════════════════════════════
-# GLOBAL FILTERS (Top Command Bar)
-# ═══════════════════════════════════════════════════════════════
-st.markdown("### 🎛️ GLOBAL THREAT FILTERS")
-f1, f2, f3 = st.columns(3)
-with f1:
-    time_filter = st.selectbox("Time Window", ["Last 1 Hour", "Last 24 Hours", "Last 7 Days (Forensics)"], index=1)
-with f2:
-    risk_filter = st.multiselect("Risk Level",
-                                  ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
-                                  default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
-with f3:
-    asset_filter = st.multiselect("Targeted Assets", df["asset_type"].unique().tolist(),
-                                   default=df["asset_type"].unique().tolist())
-st.markdown("---")
+    st.markdown("---")
+    st.markdown("##### 🎛️ TACTICAL FILTERS")
+    
+    with st.expander("⏳ TIME WINDOW", expanded=True):
+        time_filter = st.selectbox("Hours to Scan", ["Last 1 Hour", "Last 24 Hours", "Last 7 Days (Forensics)"], index=1)
+        
+    with st.expander("🔥 THREAT LEVEL", expanded=True):
+        risk_filter = st.multiselect("Risk Level",
+                                      ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+                                      default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
+        
+    with st.expander("🏛️ ASSETS & GEO", expanded=False):
+        asset_filter = st.multiselect("Targeted Assets", df["asset_type"].unique().tolist(),
+                                       default=df["asset_type"].unique().tolist())
+        if "aws_region" in df.columns:
+            region_filter = st.multiselect("AWS Region", df["aws_region"].unique().tolist(),
+                                           default=df["aws_region"].unique().tolist())
+        else:
+            region_filter = None
 
 # Apply filters
 filtered_df = df.copy()
 if "risk_band" in filtered_df.columns:
     filtered_df = filtered_df[filtered_df["risk_band"].isin(risk_filter)]
 filtered_df = filtered_df[filtered_df["asset_type"].isin(asset_filter)]
+if "aws_region" in df.columns and region_filter is not None:
+    filtered_df = filtered_df[filtered_df["aws_region"].isin(region_filter)]
 
 # ═══════════════════════════════════════════════════════════════
 # HEADER METRICS
