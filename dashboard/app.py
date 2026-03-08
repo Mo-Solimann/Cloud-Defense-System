@@ -1007,7 +1007,7 @@ with tab_overview:
                 fill='toself',
                 name='Current Attacks',
                 fillcolor='rgba(255, 0, 60, 0.2)',
-                line=dict(color=COLORS['critical'], width=2)
+                line=dict(color=COLORS['critical'], width=2, shape='spline')
             ))
             
             # Determine radial axis max range for better scaling
@@ -1076,7 +1076,7 @@ with tab_threats:
                 fig.add_trace(go.Scatter(
                     x=roc_data["fpr"], y=roc_data["tpr"],
                     mode="lines", name="ML Ensemble",
-                    line=dict(color=COLORS["accent"], width=2),
+                    line=dict(color=COLORS["accent"], width=2, shape='spline'),
                 ))
                 fig.add_trace(go.Scatter(
                     x=[0, 1], y=[0, 1],
@@ -1394,13 +1394,13 @@ with tab_reports:
         fig.add_trace(go.Scatter(
             x=timeline["hour_of_day"], y=timeline["total_events"],
             mode="lines+markers", name="Total Events",
-            line=dict(color=COLORS["text_secondary"], width=1),
+            line=dict(color=COLORS["text_secondary"], width=1, shape='spline'),
             marker=dict(size=6),
         ))
         fig.add_trace(go.Scatter(
             x=timeline["hour_of_day"], y=timeline["threats"],
             mode="lines+markers", name="Threats Detected",
-            line=dict(color=COLORS["critical"], width=2),
+            line=dict(color=COLORS["critical"], width=2, shape='spline'),
             marker=dict(size=8),
             fill="tonexty",
             fillcolor=f"rgba(255, 0, 60, 0.1)",
