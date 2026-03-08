@@ -702,6 +702,26 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     st.markdown("---")
+    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align: middle; color: #00F0FF; margin-right: 6px; font-size: 1.3rem;">tune</span> TACTICAL FILTERS''', unsafe_allow_html=True)
+    
+    with st.expander("TIME WINDOW", expanded=True):
+        time_filter = st.selectbox("Hours to Scan", ["Last 1 Hour", "Last 24 Hours", "Last 7 Days (Forensics)"], index=1)
+        
+    with st.expander("THREAT LEVEL", expanded=True):
+        risk_filter = st.multiselect("Risk Level",
+                                      ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+                                      default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
+        
+    with st.expander("ASSETS & GEO", expanded=False):
+        asset_filter = st.multiselect("Targeted Assets", df["asset_type"].unique().tolist(),
+                                       default=df["asset_type"].unique().tolist())
+        if "aws_region" in df.columns:
+            region_filter = st.multiselect("AWS Region", df["aws_region"].unique().tolist(),
+                                           default=df["aws_region"].unique().tolist())
+        else:
+            region_filter = None
+
+    st.markdown("---")
     st.markdown(f"**System Status:** <span style='color:{COLORS['success']}'>● OPERATIONAL</span>",
                 unsafe_allow_html=True)
     st.markdown(
@@ -724,25 +744,6 @@ with st.sidebar:
         mal = int(df["is_malicious"].sum())
         st.markdown(f"**Known Threats:** <span style='color:{COLORS['critical']}'>{mal}</span>",
                     unsafe_allow_html=True)
-    st.markdown("---")
-    st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align: middle; color: #00F0FF; margin-right: 6px; font-size: 1.3rem;">tune</span> TACTICAL FILTERS''', unsafe_allow_html=True)
-    
-    with st.expander("TIME WINDOW", expanded=True):
-        time_filter = st.selectbox("Hours to Scan", ["Last 1 Hour", "Last 24 Hours", "Last 7 Days (Forensics)"], index=1)
-        
-    with st.expander("THREAT LEVEL", expanded=True):
-        risk_filter = st.multiselect("Risk Level",
-                                      ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
-                                      default=["CRITICAL", "HIGH", "MEDIUM", "LOW"])
-        
-    with st.expander("ASSETS & GEO", expanded=False):
-        asset_filter = st.multiselect("Targeted Assets", df["asset_type"].unique().tolist(),
-                                       default=df["asset_type"].unique().tolist())
-        if "aws_region" in df.columns:
-            region_filter = st.multiselect("AWS Region", df["aws_region"].unique().tolist(),
-                                           default=df["aws_region"].unique().tolist())
-        else:
-            region_filter = None
 
 # Apply filters
 filtered_df = df.copy()
