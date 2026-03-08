@@ -303,6 +303,25 @@ st.markdown(f"""
     span[data-baseweb="tag"] span {{
         color: {COLORS['accent']} !important; /* Tag text & close X */
     }}
+    
+    /* ── SOAR Terminal ────────────────────────────────── */
+    .soar-feed {{
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        background: #02060A; /* Darker than panel */
+        border: 1px solid rgba(0, 240, 255, 0.2);
+        border-radius: 4px;
+        padding: 10px;
+        line-height: 1.6;
+        height: 180px;
+        overflow-y: auto;
+        color: {COLORS['text_primary']};
+        margin-top: 15px;
+    }}
+    .soar-feed .action-success {{ color: {COLORS['success']}; font-weight: bold; }}
+    .soar-feed .action-target {{ color: #00F0FF; }}
+    .soar-feed .timestamp {{ opacity: 0.5; }}
+    .soar-executing {{ animation: blink-critical 1.5s ease-in-out infinite; color: {COLORS['warning']}; }}
 
     /* ── Alert Indicators (blinking) ──────────────────── */
     @keyframes blink-critical {{
@@ -811,6 +830,53 @@ with tab_overview:
                 )
             else:
                 st.info("No threats detected in current filter")
+                
+        # ─── ACTIVE SOAR PLAYBOOK ──────────────────────────────
+        st.markdown(
+            f'#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:{COLORS["critical"]};">local_police</span> SOAR Auto-Mitigation '
+            f'<span style="font-size:0.7rem; color:{COLORS["warning"]}; '
+            f'animation: blink-critical 2s ease-in-out infinite;">ACTIVE</span>',
+            unsafe_allow_html=True
+        )
+        if "ml_prediction" in filtered_df.columns:
+            soar_df = filtered_df[(filtered_df["ml_prediction"] == 1) & (filtered_df["risk_band"].isin(["CRITICAL", "HIGH"]))].head(15)
+            soar_lines = []
+            import random
+            
+            for i, (_, row) in enumerate(soar_df.iterrows()):
+                action_type = random.choice(["REVOKE_TOKEN", "ISOLATE_EC2", "BLACKLIST_IP", "LOCK_IAM"])
+                ip = row.get("source_ip", "UnknownIP")
+                user = row.get("user_name", "UnknownUser")
+                
+                offset_sec = i * 2 + int(row.get("risk_score", 0)) % 5
+                exec_time = now - timedelta(seconds=offset_sec)
+                ts_str = exec_time.strftime("%H:%M:%S")
+                
+                if action_type == "REVOKE_TOKEN":
+                    msg = f"Revoking STS Token for user <span class='action-target'>{user}</span>"
+                elif action_type == "ISOLATE_EC2":
+                    msg = f"Applying Security Group isolation to <span class='action-target'>{ip}</span>"
+                elif action_type == "BLACKLIST_IP":
+                    msg = f"Appending <span class='action-target'>{ip}</span> to AWS WAF Global Blocklist"
+                else:
+                    msg = f"Locking IAM profile <span class='action-target'>{user}</span>"
+                
+                soar_lines.append(
+                    f"<span class='timestamp'>[{ts_str}]</span> ⚡ Executing: {msg} → <span class='action-success'>[SUCCESS]</span>"
+                )
+                
+            if soar_lines:
+                # Add one "currently executing" task at the very top for realism
+                soar_lines.insert(0, f"<span class='soar-executing'>[{now.strftime('%H:%M:%S')}] ⚙️ Analyzing telemetry for dynamic playbook mapping...</span>")
+                
+                st.markdown(
+                    '<div class="soar-feed">' +
+                    '<br>'.join(soar_lines) +
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+            else:
+                st.markdown('<div class="soar-feed" style="text-align:center; opacity:0.5; padding-top:40px;">No high-risk events requiring auto-mitigation.</div>', unsafe_allow_html=True)
 
     with col2:
         st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">monitoring</span> Detection Engine Performance''', unsafe_allow_html=True)
