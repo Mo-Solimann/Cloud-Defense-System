@@ -90,63 +90,42 @@ def check_credentials():
         color: #00F0FF;
     }
     div[data-testid="stForm"] {
-        background: #080C10 !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: 8px !important;
-        padding: 35px 30px 25px 30px !important;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05) !important;
-    }
-    div[data-testid="stForm"] label {
-        color: #64748B !important;
-        letter-spacing: 1.5px;
-        font-weight: 400;
-        font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.75rem !important;
-        text-transform: uppercase;
+        background: transparent !important;
+        border: none !important;
+        padding: 20px 30px 25px 30px !important;
+        box-shadow: none !important;
     }
     div[data-testid="stForm"] input {
-        background-color: #0F151C !important;
-        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
         color: #E2E8F0 !important;
-        border-radius: 4px !important;
-        padding: 12px 14px !important;
-        transition: border-color 0.2s ease !important;
+        border-radius: 30px !important;
+        padding: 16px 20px !important;
+        transition: all 0.2s ease !important;
         font-family: 'Inter', sans-serif !important;
-        margin-bottom: 8px !important;
-        font-size: 0.9rem !important;
+        margin-bottom: 5px !important;
+        font-size: 0.95rem !important;
     }
     div[data-testid="stForm"] input:focus {
-        border-color: rgba(0, 240, 255, 0.4) !important;
+        border-color: rgba(255, 215, 0, 0.5) !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
         box-shadow: none !important;
-        background-color: #121922 !important;
     }
     div[data-testid="stForm"] button {
-        background: transparent !important;
-        border: 1px solid rgba(0, 240, 255, 0.3) !important;
-        color: #00F0FF !important;
-        letter-spacing: 2px !important;
-        font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.85rem !important;
-        border-radius: 4px !important;
-        padding: 10px !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        color: #FFFFFF !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 1rem !important;
+        border-radius: 30px !important;
+        padding: 12px 14px !important;
         font-weight: 500 !important;
         transition: all 0.2s ease !important;
-        margin-top: 15px !important;
-        text-transform: uppercase;
+        margin-top: 5px !important;
     }
     div[data-testid="stForm"] button:hover {
-        background: rgba(0, 240, 255, 0.05) !important;
-        border-color: #00F0FF !important;
-        color: #FFFFFF !important;
-    }
-    .auth-subtitle {
-        text-align: center; 
-        margin-bottom: 25px; 
-        color: #475569; 
-        font-family: 'JetBrains Mono'; 
-        font-size: 0.75rem; 
-        letter-spacing: 2px;
-        text-transform: uppercase;
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        border-color: rgba(255, 215, 0, 0.5) !important;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -156,7 +135,7 @@ def check_credentials():
         if ANUBIS_LOGO_TAG else '<div style="font-size:2.5rem; opacity: 0.8;">🛡️</div>'
     
     st.markdown(f"""
-    <div style="text-align:center; padding: 100px 0 40px 0;">
+    <div style="text-align:center; padding: 100px 0 20px 0;">
         <div>{_login_logo_html}</div>
         <div class="auth-title">
             <span style="color: #FFD700;">TUT</span> <span>CLOUD DEFENSE</span>
@@ -171,10 +150,9 @@ def check_credentials():
     col1, col2, col3 = st.columns([1, 1.2, 1])
     with col2:
         with st.form("login_form"):
-            st.markdown("<div class='auth-subtitle'>AUTHENTICATION REQUIRED</div>", unsafe_allow_html=True)
-            username = st.text_input("IDENTIFICATION", placeholder="Enter investigator ID")
-            password = st.text_input("PASSPHRASE", type="password", placeholder="Enter clearance code")
-            submit = st.form_submit_button("GRANT ACCESS ⬡", use_container_width=True)
+            username = st.text_input("Username", placeholder="Username", label_visibility="collapsed")
+            password = st.text_input("Password", type="password", placeholder="Password", label_visibility="collapsed")
+            submit = st.form_submit_button("Login", use_container_width=True)
 
             if submit:
                 # Get credentials from secrets (Streamlit Cloud) or fallback defaults
