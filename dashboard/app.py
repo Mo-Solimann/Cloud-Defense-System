@@ -1281,6 +1281,7 @@ with tab_risk:
 
         with r2:
             # Risk score histogram
+            st.markdown('''##### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">bar_chart</span> Risk Score Distribution''', unsafe_allow_html=True)
             fig = go.Figure()
             for band, color in [("CRITICAL", COLORS["critical"]),
                                 ("HIGH", COLORS["warning"]),
