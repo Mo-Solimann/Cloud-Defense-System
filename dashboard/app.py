@@ -66,108 +66,103 @@ def check_credentials():
     # Login styling injected
     st.markdown("""
     <style>
-    @keyframes logoPulse {
-        0% { filter: drop-shadow(0 0 15px rgba(255,215,0,0.3)); transform: scale(1); }
-        50% { filter: drop-shadow(0 0 30px rgba(255,215,0,0.7)) drop-shadow(0 0 10px rgba(0, 240, 255, 0.4)); transform: scale(1.03); }
-        100% { filter: drop-shadow(0 0 15px rgba(255,215,0,0.3)); transform: scale(1); }
+    @keyframes logoPulseWait {
+        0% { opacity: 0.85; transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,215,0,0.1)); }
+        50% { opacity: 1; transform: scale(1.01); filter: drop-shadow(0 0 10px rgba(255,215,0,0.2)); }
+        100% { opacity: 0.85; transform: scale(1); filter: drop-shadow(0 0 5px rgba(255,215,0,0.1)); }
     }
     .anubis-logo {
-        animation: logoPulse 4s infinite ease-in-out;
-        width: 150px;
+        animation: logoPulseWait 6s infinite ease-in-out;
+        width: 120px;
         height: auto;
+        opacity: 0.9;
     }
     .auth-title {
         font-family: 'JetBrains Mono', monospace; 
-        font-size: 1.6rem;
-        background: linear-gradient(90deg, #00F0FF, #FFD700, #00F0FF);
-        background-size: 200% auto;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        letter-spacing: 4px; 
-        margin-top: 20px;
-        font-weight: 600;
-        text-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
-        animation: authGradient 5s linear infinite;
+        font-size: 1.4rem;
+        color: #E2E8F0;
+        letter-spacing: 6px; 
+        margin-top: 24px;
+        font-weight: 400;
+        text-transform: uppercase;
     }
-    @keyframes authGradient {
-        to { background-position: 200% center; }
+    .auth-title span {
+        color: #00F0FF;
     }
     div[data-testid="stForm"] {
-        background: linear-gradient(180deg, rgba(10, 14, 20, 0.8) 0%, rgba(4, 8, 12, 0.95) 100%) !important;
-        border: 1px solid rgba(255, 215, 0, 0.2) !important;
-        border-radius: 16px !important;
-        padding: 40px 30px 30px 30px !important;
-        box-shadow: 0 15px 50px rgba(0,0,0,0.9), inset 0 0 20px rgba(255,215,0,0.05) !important;
-        backdrop-filter: blur(12px) !important;
-        position: relative;
-    }
-    div[data-testid="stForm"]::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 50%; transform: translateX(-50%);
-        width: 60%; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255,215,0,0.6), transparent);
+        background: #080C10 !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 8px !important;
+        padding: 35px 30px 25px 30px !important;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05) !important;
     }
     div[data-testid="stForm"] label {
-        color: #8892A0 !important;
-        letter-spacing: 2px;
-        font-weight: 500;
+        color: #64748B !important;
+        letter-spacing: 1.5px;
+        font-weight: 400;
         font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.8rem !important;
+        font-size: 0.75rem !important;
         text-transform: uppercase;
     }
     div[data-testid="stForm"] input {
-        background-color: rgba(255, 255, 255, 0.03) !important;
-        border: 1px solid rgba(0, 240, 255, 0.15) !important;
+        background-color: #0F151C !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
         color: #E2E8F0 !important;
-        border-radius: 8px !important;
-        padding: 14px 16px !important;
-        transition: all 0.3s ease !important;
+        border-radius: 4px !important;
+        padding: 12px 14px !important;
+        transition: border-color 0.2s ease !important;
         font-family: 'Inter', sans-serif !important;
-        margin-bottom: 10px !important;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.5) !important;
+        margin-bottom: 8px !important;
+        font-size: 0.9rem !important;
     }
     div[data-testid="stForm"] input:focus {
-        border-color: rgba(255, 215, 0, 0.6) !important;
-        box-shadow: 0 0 15px rgba(255, 215, 0, 0.2), inset 0 2px 5px rgba(0,0,0,0.5) !important;
-        background-color: rgba(255, 255, 255, 0.06) !important;
+        border-color: rgba(0, 240, 255, 0.4) !important;
+        box-shadow: none !important;
+        background-color: #121922 !important;
     }
     div[data-testid="stForm"] button {
-        background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(0,240,255,0.05) 100%) !important;
-        border: 1px solid rgba(255, 215, 0, 0.3) !important;
-        color: #FFD700 !important;
-        letter-spacing: 4px !important;
+        background: transparent !important;
+        border: 1px solid rgba(0, 240, 255, 0.3) !important;
+        color: #00F0FF !important;
+        letter-spacing: 2px !important;
         font-family: 'JetBrains Mono', monospace !important;
-        border-radius: 8px !important;
-        padding: 12px !important;
-        font-weight: 600 !important;
-        transition: all 0.4s ease !important;
-        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3) !important;
+        font-size: 0.85rem !important;
+        border-radius: 4px !important;
+        padding: 10px !important;
+        font-weight: 500 !important;
+        transition: all 0.2s ease !important;
         margin-top: 15px !important;
         text-transform: uppercase;
     }
     div[data-testid="stForm"] button:hover {
-        background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(0,240,255,0.15) 100%) !important;
-        box-shadow: 0 0 25px rgba(255, 215, 0, 0.25) !important;
-        border-color: rgba(255, 215, 0, 0.8) !important;
-        transform: translateY(-2px) !important;
+        background: rgba(0, 240, 255, 0.05) !important;
+        border-color: #00F0FF !important;
         color: #FFFFFF !important;
+    }
+    .auth-subtitle {
+        text-align: center; 
+        margin-bottom: 25px; 
+        color: #475569; 
+        font-family: 'JetBrains Mono'; 
+        font-size: 0.75rem; 
+        letter-spacing: 2px;
+        text-transform: uppercase;
     }
     </style>
     """, unsafe_allow_html=True)
 
     # Login form
     _login_logo_html = (f'<img src="{ANUBIS_LOGO_TAG}" class="anubis-logo">')\
-        if ANUBIS_LOGO_TAG else '<div style="font-size:3rem; filter: drop-shadow(0 0 15px #FFD700);">🛡️</div>'
+        if ANUBIS_LOGO_TAG else '<div style="font-size:2.5rem; opacity: 0.8;">🛡️</div>'
     
     st.markdown(f"""
     <div style="text-align:center; padding: 100px 0 40px 0;">
         <div>{_login_logo_html}</div>
         <div class="auth-title">
-            TUT CLOUD DEFENSE SYSTEM
+            TUT <span>CLOUD DEFENSE</span>
         </div>
-        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.4);
-                    letter-spacing: 4px; margin-top: 15px; font-family: 'Inter', sans-serif;">
+        <div style="font-size: 0.75rem; color: #475569;
+                    letter-spacing: 3px; margin-top: 12px; font-family: 'Inter', sans-serif;">
             EGYPTIAN CNI — SECURE ACCESS MODULE
         </div>
     </div>
@@ -176,7 +171,7 @@ def check_credentials():
     col1, col2, col3 = st.columns([1, 1.2, 1])
     with col2:
         with st.form("login_form"):
-            st.markdown("<div style='text-align: center; margin-bottom: 25px; color: #8892A0; font-family: JetBrains Mono; font-size: 0.85rem; letter-spacing: 2px;'>AUTHENTICATION REQUIRED</div>", unsafe_allow_html=True)
+            st.markdown("<div class='auth-subtitle'>AUTHENTICATION REQUIRED</div>", unsafe_allow_html=True)
             username = st.text_input("IDENTIFICATION", placeholder="Enter investigator ID")
             password = st.text_input("PASSPHRASE", type="password", placeholder="Enter clearance code")
             submit = st.form_submit_button("GRANT ACCESS ⬡", use_container_width=True)
