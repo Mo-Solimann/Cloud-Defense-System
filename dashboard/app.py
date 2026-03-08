@@ -879,7 +879,34 @@ with tab_overview:
             else:
                 st.markdown('<div class="soar-feed" style="text-align:center; opacity:0.5; padding-top:40px;">No high-risk events requiring auto-mitigation.</div>', unsafe_allow_html=True)
 
-        st.markdown('''<br>#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">donut_large</span> SOAR Mitigation Distribution''', unsafe_allow_html=True)
+    # ─── Row 2: Distribution Charts ───────────────────────────
+    st.markdown("<br>", unsafe_allow_html=True)
+    col3, col4 = st.columns(2)
+    
+    with col3:
+        if "risk_band" in filtered_df.columns:
+            st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">pie_chart</span> Risk Distribution''', unsafe_allow_html=True)
+            risk_counts = filtered_df["risk_band"].value_counts()
+            color_map = {
+                "CRITICAL": COLORS["critical"],
+                "HIGH": COLORS["warning"],
+                "MEDIUM": "#FFA500",
+                "LOW": COLORS["success"],
+            }
+            fig = go.Figure(go.Pie(
+                labels=risk_counts.index.tolist(),
+                values=risk_counts.values.tolist(),
+                hole=0.55,
+                marker=dict(colors=[color_map.get(r, COLORS["accent"]) for r in risk_counts.index]),
+                textinfo="label+percent",
+                textfont=dict(size=12, color=COLORS["text_primary"]),
+            ))
+            fig.update_layout(title="Risk Level Breakdown", showlegend=True)
+            fig = apply_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
+
+    with col4:
+        st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">donut_large</span> SOAR Mitigation Distribution''', unsafe_allow_html=True)
         if "ml_prediction" in filtered_df.columns:
             soar_metrics_df = filtered_df[(filtered_df["ml_prediction"] == 1) & (filtered_df["risk_band"].isin(["CRITICAL", "HIGH"]))].copy()
             
@@ -921,31 +948,11 @@ with tab_overview:
         else:
             st.info("System initializing SOAR tracking metrics...")
 
-    # Risk Distribution & Event Category
-    col3, col4 = st.columns(2)
-    with col3:
-        if "risk_band" in filtered_df.columns:
-            st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">pie_chart</span> Risk Distribution''', unsafe_allow_html=True)
-            risk_counts = filtered_df["risk_band"].value_counts()
-            color_map = {
-                "CRITICAL": COLORS["critical"],
-                "HIGH": COLORS["warning"],
-                "MEDIUM": "#FFA500",
-                "LOW": COLORS["success"],
-            }
-            fig = go.Figure(go.Pie(
-                labels=risk_counts.index.tolist(),
-                values=risk_counts.values.tolist(),
-                hole=0.55,
-                marker=dict(colors=[color_map.get(r, COLORS["accent"]) for r in risk_counts.index]),
-                textinfo="label+percent",
-                textfont=dict(size=12, color=COLORS["text_primary"]),
-            ))
-            fig.update_layout(title="Risk Level Breakdown", showlegend=True)
-            fig = apply_theme(fig)
-            st.plotly_chart(fig, use_container_width=True)
-
-    with col4:
+    # ─── Row 3: Radar Chart (Centered) ────────────────────────
+    st.markdown("<br>", unsafe_allow_html=True)
+    _, col5, _ = st.columns([1, 2, 1])
+    
+    with col5:
         st.markdown('''#### <span class="material-symbols-outlined" style="vertical-align:bottom; margin-right:6px; color:#00F0FF;">my_location</span> The Kill Chain Radar (MITRE ATT&CK)''', unsafe_allow_html=True)
         if "event_category_encoded" in filtered_df.columns:
             # MITRE Categories
