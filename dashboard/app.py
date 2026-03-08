@@ -259,11 +259,19 @@ st.markdown(f"""
     .stTabs [data-baseweb="tab"]:nth-child(6) p::before {{ content: 'account_balance'; }}
     .stTabs [data-baseweb="tab"]:nth-child(7) p::before {{ content: 'description'; }}
 
-    /* ── DataFrames ──────────────────────────────────── */
+    /* ── DataFrames & Charts ─────────────────────────── */
     .stDataFrame, [data-testid="stDataFrame"] {{
         background: {COLORS['bg_panel']} !important;
         border: 1px solid {COLORS['border']} !important;
         border-radius: 8px;
+    }}
+    
+    [data-testid="stPlotlyChart"] {{
+        background: {COLORS['bg_panel']} !important;
+        border: 1px solid {COLORS['border']} !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     }}
 
     /* ── Buttons ──────────────────────────────────────── */
