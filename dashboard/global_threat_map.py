@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
-import plotly.graph_objects as go
 import numpy as np
+import pydeck as pdk
 
 # Coordinates for Egypt
 EGYPT_LAT = 26.8206
@@ -17,11 +17,11 @@ ORIGINS = {
     "Turkey": (38.9637, 35.2433)
 }
 
-COLOR_MAP = {
-    "CRITICAL": "#FF003C",
-    "HIGH": "#FFA500",
-    "MEDIUM": "#FFFF00",
-    "LOW": "#00FF00"
+COLOR_MAP_PDK = {
+    "CRITICAL": [255, 0, 60, 220],
+    "HIGH": [255, 165, 0, 200],
+    "MEDIUM": [255, 255, 0, 180],
+    "LOW": [0, 255, 0, 150]
 }
 
 def assign_origin_country(ip):
@@ -43,116 +43,114 @@ def render_global_threat_map(df, colors):
     # Assign origins based on source IP
     threats_df["origin_country"] = threats_df["source_ip"].apply(assign_origin_country)
     
-    fig = go.Figure()
+    arc_data = []
+    scatter_data = []
 
-    # Draw Egypt (Protected Target)
-    fig.add_trace(go.Scattergeo(
-        lon=[EGYPT_LON],
-        lat=[EGYPT_LAT],
-        mode='markers+text',
-        text=["<b>EGYPT CNI</b>"],
-        textposition="top center",
-        marker=dict(
-            size=18,
-            color="#00F0FF",
-            symbol='star',
-            line=dict(width=2, color='white')
-        ),
-        textfont=dict(color="#00F0FF", size=14),
-        showlegend=False,
-        name="Egypt Target"
-    ))
+    # Target Node (Egypt)
+    scatter_data.append({
+        "name": "EGYPT CNI (TARGET)",
+        "position": [EGYPT_LON, EGYPT_LAT],
+        "color": [0, 240, 255, 255],  # Cyan
+        "size": 350000,
+        "is_target": True
+    })
 
     origin_counts = threats_df["origin_country"].value_counts()
-    
-    # Draw attack lines
-    # We will limit to 100 recent threats to avoid overwhelming the renderer and to make it look active
-    recent_threats = threats_df.tail(100)
-    
+    for country, count in origin_counts.items():
+        olat, olon = ORIGINS[country]
+        scatter_data.append({
+            "name": f"{country} (ACTIVE)",
+            "position": [olon, olat],
+            "color": [255, 0, 60, 220],  # Neon Red
+            "size": min(700000, 100000 + (count * 15000)),
+            "is_target": False
+        })
+        
+    recent_threats = threats_df.tail(150)
     for idx, row in recent_threats.iterrows():
         country = row["origin_country"]
         olat, olon = ORIGINS[country]
         risk = row.get("risk_band", "MEDIUM")
-        color = COLOR_MAP.get(risk, colors.get("accent", "#00F0FF"))
+        color = COLOR_MAP_PDK.get(risk, [0, 240, 255, 200])
         
-        # Glowing effect - wide transparent line
-        fig.add_trace(go.Scattergeo(
-            lon=[olon, EGYPT_LON],
-            lat=[olat, EGYPT_LAT],
-            mode='lines',
-            line=dict(width=4, color=color),
-            opacity=0.1,
-            showlegend=False
-        ))
+        # We add some minor visual jitter to coordinates so the arcs don't perfectly overlap
+        olat_j = olat + np.random.uniform(-1, 1)
+        olon_j = olon + np.random.uniform(-1, 1)
         
-        # Core attack beam
-        fig.add_trace(go.Scattergeo(
-            lon=[olon, EGYPT_LON],
-            lat=[olat, EGYPT_LAT],
-            mode='lines',
-            line=dict(width=1.5, color=color),
-            opacity=0.6,
-            showlegend=False
-        ))
+        arc_data.append({
+            "inbound": [olon_j, olat_j],
+            "outbound": [EGYPT_LON, EGYPT_LAT],
+            "color": color,
+            "width": 4 if risk == "CRITICAL" else 2
+        })
+
+    # Convert to DataFrames
+    arc_df = pd.DataFrame(arc_data) if arc_data else pd.DataFrame(columns=["inbound", "outbound", "color", "width"])
+    scatter_df = pd.DataFrame(scatter_data) if scatter_data else pd.DataFrame(columns=["name", "position", "color", "size", "is_target"])
+
+    # 1. 3D Beams (ArcLayer)
+    arc_layer = pdk.Layer(
+        "ArcLayer",
+        data=arc_df,
+        get_source_position="inbound",
+        get_target_position="outbound",
+        get_source_color="color",
+        get_target_color="[255, 0, 60, 255]", # Turns red as it hits Egypt
+        auto_highlight=True,
+        get_width="width",
+        width_scale=0.001,
+        width_min_pixels=1.5,
+        width_max_pixels=6,
+        pitch=50,
+        opacity=0.6,
+        great_circle=True
+    )
     
-    # Draw animated glowing origins
-    for country, count in origin_counts.items():
-        olat, olon = ORIGINS[country]
-        
-        # Create a pulsing effect based on the count (live nodes)
-        scale_size = min(40, count * 2 + 5)
-        
-        # Outer glow ring
-        fig.add_trace(go.Scattergeo(
-            lon=[olon],
-            lat=[olat],
-            mode='markers',
-            marker=dict(
-                size=scale_size + 10,
-                color="rgba(255,0,0,0.2)",
-                line=dict(width=0)
-            ),
-            showlegend=False
-        ))
-        
-        # Inner active node
-        fig.add_trace(go.Scattergeo(
-            lon=[olon],
-            lat=[olat],
-            mode='markers+text',
-            text=[country],
-            textposition="bottom center",
-            marker=dict(
-                size=scale_size,
-                color="#FF003C",
-                line=dict(width=1, color="white"),
-                opacity=0.9
-            ),
-            textfont=dict(color="#FF003C", size=11, family="JetBrains Mono"),
-            showlegend=False
-        ))
-        
-    # Base map styling (Dark Cyber Theme)
-    fig.update_geos(
-        showcountries=True, countrycolor="#333333",
-        showland=True, landcolor="#0A0A0A",
-        showocean=True, oceancolor="#020202",
-        showcoastlines=True, coastlinecolor="#1A1A1A",
-        projection_type="equirectangular",
-        bgcolor='rgba(0,0,0,0)'
+    # 2. Glowing Ground Nodes (ScatterplotLayer)
+    scatter_layer = pdk.Layer(
+        "ScatterplotLayer",
+        data=scatter_df,
+        get_position="position",
+        get_fill_color="color",
+        get_radius="size",
+        pickable=True,
+        opacity=0.4,
+        stroked=True,
+        get_line_color="[255, 255, 255, 120]",
+        line_width_min_pixels=1
+    )
+    
+    # 3. Solid Ground Cores
+    scatter_layer_core = pdk.Layer(
+        "ScatterplotLayer",
+        data=scatter_df,
+        get_position="position",
+        get_fill_color="color",
+        get_radius="size / 3",
+        pickable=False,
+        opacity=1.0,
+        stroked=False
     )
 
-    fig.update_layout(
-        margin=dict(l=0, r=0, t=20, b=0),
-        height=650,
-        paper_bgcolor='rgba(0,0,0,0)',
-        plot_bgcolor='rgba(0,0,0,0)',
-        geo=dict(resolution=50)
+    # Camera Viewpoint (Tilted 3D View)
+    view_state = pdk.ViewState(
+        latitude=35.0,
+        longitude=10.0,
+        zoom=1.4,
+        pitch=45,
+        bearing=10
     )
-    
-    # Map container styling
+
+    r = pdk.Deck(
+        layers=[arc_layer, scatter_layer, scatter_layer_core],
+        initial_view_state=view_state,
+        map_style="mapbox://styles/mapbox/dark-v11",
+        tooltip={"text": "{name}"}
+    )
+
+    # Render it
     st.markdown('<div class="threat-map-container">', unsafe_allow_html=True)
-    st.plotly_chart(fig, use_container_width=True)
+    st.pydeck_chart(r, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
     
     # ─── 10) ADDITIONAL ANALYTICS PANEL ─────────────────────────
@@ -197,6 +195,6 @@ def render_global_threat_map(df, colors):
         content = f"""
         <div style="font-size: 2rem; color: #FF003C; font-weight: bold; text-align: center; margin-bottom: 5px;">{total_threats}</div>
         <div style="display:flex; justify-content:space-between;"><span>Critical Drops:</span> <span style="color:#FF003C; font-weight:bold;">{critical_count}</span></div>
-        <div style="display:flex; justify-content:space-between;"><span>Evaluation Window:</span> <span style="color:#00F0FF;">Last 24h</span></div>
+        <div style="display:flex; justify-content:space-between;"><span>Evaluation Window:</span> <span style="color:#00F0FF;">Live Auto-Refresh</span></div>
         """
-        st.markdown(card_html.format(title="⏱️ Attack Frequency", content=content), unsafe_allow_html=True)
+        st.markdown(card_html.format(title="⏱️ Attack Node Volume", content=content), unsafe_allow_html=True)
