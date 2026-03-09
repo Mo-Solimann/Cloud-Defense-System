@@ -204,9 +204,9 @@ if not check_credentials():
     st.stop()
 
 # ═══════════════════════════════════════════════════════════════
-# AUTO-REFRESH — dashboard dynamically reloads/ticks every 5 seconds
+# AUTO-REFRESH — dashboard dynamically reloads/ticks every 3 seconds
 # ═══════════════════════════════════════════════════════════════
-st_autorefresh(interval=5000, key="live_refresh")
+st_autorefresh(interval=3000, key="live_refresh")
 
 # ═══════════════════════════════════════════════════════════════
 # DAILY LOG GENERATION — add 5 new logs per day automatically
@@ -882,7 +882,7 @@ with st.sidebar:
         f'<div style="font-size:0.8rem; margin: 4px 0;">'
         f'<span style="color:{COLORS["text_secondary"]}">Auto-Refresh:</span> '
         f'<span style="color:{COLORS["success"]}; font-family: JetBrains Mono, monospace;">'
-        f'Every 5s</span></div>',
+        f'Every 3s</span></div>',
         unsafe_allow_html=True
     )
     st.markdown(f"**Events Analyzed:** {len(df):,}")
@@ -933,10 +933,15 @@ st.markdown("---")
 # TABS
 # ═══════════════════════════════════════════════════════════════
 
-tab_overview, tab_threats, tab_anomaly, tab_misconfig, tab_risk, tab_sovereignty, tab_reports = st.tabs([
-    "OVERVIEW", "THREATS", "ANOMALIES",
+tab_map, tab_overview, tab_threats, tab_anomaly, tab_misconfig, tab_risk, tab_sovereignty, tab_reports = st.tabs([
+    "GLOBAL THREAT MAP", "OVERVIEW", "THREATS", "ANOMALIES",
     "MISCONFIG", "RISK MATRIX", "SOVEREIGNTY", "REPORTS"
 ])
+
+# ─── TAB 0: GLOBAL THREAT MAP ────────────────────────────────
+with tab_map:
+    from dashboard.global_threat_map import render_global_threat_map
+    render_global_threat_map(filtered_df, COLORS)
 
 # ─── TAB 1: OVERVIEW ────────────────────────────────────────
 with tab_overview:
