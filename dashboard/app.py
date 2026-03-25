@@ -559,15 +559,6 @@ st.markdown(f"""
         overflow: hidden !important;
         text-overflow: ellipsis !important;
     }}
-    /* Hide the trailing icons safely without breaking the dropdown popover anchor */
-    [data-testid="stSidebar"] div[data-baseweb="select"] fieldset + div svg {{
-        display: none !important;
-    }}
-    [data-testid="stSidebar"] div[data-baseweb="select"] > div:last-child {{
-        opacity: 0 !important;
-        pointer-events: none !important;
-        width: 1px !important;
-    }}
 
     /* ── Sidebar Toggle — Sleek Circular Chevron ────────── */
     /* Target via parent containers that DO have data-testid */
