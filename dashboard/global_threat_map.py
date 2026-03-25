@@ -98,7 +98,7 @@ def render_global_threat_map(df, colors):
     
     # ─── 10) ADDITIONAL ANALYTICS PANEL ─────────────────────────
     st.markdown("<br>", unsafe_allow_html=True)
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
     
     # Card styles
     card_html = """
@@ -131,13 +131,3 @@ def render_global_threat_map(df, colors):
             st.markdown(card_html.format(title="🎯 Most Targeted Assets", content=content), unsafe_allow_html=True)
         else:
             st.markdown(card_html.format(title="🎯 Most Targeted Assets", content="Data unavailable"), unsafe_allow_html=True)
-            
-    with col3:
-        total_threats = len(threats_df)
-        critical_count = len(threats_df[threats_df["risk_band"] == "CRITICAL"]) if "risk_band" in threats_df.columns else 0
-        content = f"""
-        <div style="font-size: 2rem; color: #FF003C; font-weight: bold; text-align: center; margin-bottom: 5px;">{total_threats}</div>
-        <div style="display:flex; justify-content:space-between;"><span>Critical Drops:</span> <span style="color:#FF003C; font-weight:bold;">{critical_count}</span></div>
-        <div style="display:flex; justify-content:space-between;"><span>Evaluation Window:</span> <span style="color:#00F0FF;">Live Auto-Refresh</span></div>
-        """
-        st.markdown(card_html.format(title="⏱️ Attack Node Volume", content=content), unsafe_allow_html=True)
