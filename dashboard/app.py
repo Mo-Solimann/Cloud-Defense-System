@@ -528,6 +528,38 @@ st.markdown(f"""
         color: {COLORS['accent']} !important;
     }}
 
+    /* ── Anti-Wrap Sidebar CSS (Responsive Collapse) ────────── */
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h5 {{
+        white-space: nowrap !important;
+        font-size: 0.9rem !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }}
+    [data-testid="stSidebar"] .streamlit-expanderHeader p {{
+        white-space: nowrap !important;
+        font-size: 0.8rem !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }}
+    [data-testid="stSidebar"] div[data-baseweb="tag"] {{
+        padding: 0 4px !important;
+        margin: 2px !important;
+    }}
+    [data-testid="stSidebar"] div[data-baseweb="tag"] span {{
+        max-width: 45px !important;
+        font-size: 0.7rem !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }}
+    [data-testid="stSidebar"] .stMultiSelect label p, [data-testid="stSidebar"] .stSelectbox label p {{
+        font-size: 0.8rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }}
+
     /* ── Sidebar Toggle — Sleek Circular Chevron ────────── */
     /* Target via parent containers that DO have data-testid */
     [data-testid="stSidebarCollapse"] button,
