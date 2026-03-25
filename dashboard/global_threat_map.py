@@ -54,7 +54,7 @@ def render_global_threat_map(df, colors):
         olat, olon = ORIGINS[country]
         lats.append(olat)
         lons.append(olon)
-        sizes.append(min(45, 12 + count * 3))
+        sizes.append(min(16, 6 + count * 0.05))
         texts.append(f"{country} (ACTIVE)")
         
     fig = go.Figure(data=go.Scattergeo(
