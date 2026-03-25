@@ -672,7 +672,8 @@ def load_data():
     if df.empty:
         return df
     
-    df = df.copy()
+    # Truncate to initially display 1000 logs as a starting point
+    df = df.copy().tail(1000)
     
     # Initialize live ticking buffer
     if "live_logs_buffer" not in st.session_state or st.session_state.get("buffer_version", 0) < 3:
@@ -686,17 +687,17 @@ def load_data():
     import numpy as np
     
     now = datetime.now()
-    # As requested: Reset the buffer and add exactly 70 diverse logs every 30 seconds!
+    # Add exactly 100 diverse logs every 30 seconds!
     if (now - st.session_state.last_batch_time).total_seconds() >= 30:
-        num_new = 70
+        num_new = 100
         
         # Ensure a healthy mix by specifically sampling from different risk bands
         high_critical = df[df["risk_band"].isin(["HIGH", "CRITICAL"])].copy()
         med_low = df[df["risk_band"].isin(["MEDIUM", "LOW"])].copy()
         
         if not high_critical.empty and not med_low.empty:
-            batch_threats = high_critical.sample(35, replace=True)
-            batch_normal = med_low.sample(35, replace=True)
+            batch_threats = high_critical.sample(50, replace=True)
+            batch_normal = med_low.sample(50, replace=True)
             new_events = pd.concat([batch_threats, batch_normal])
         else:
             new_events = df.sample(num_new, replace=True).copy()
