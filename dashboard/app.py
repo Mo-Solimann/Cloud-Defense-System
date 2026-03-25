@@ -637,7 +637,7 @@ function updateLiveClock() {
         var minsStr = minutes < 10 ? '0' + minutes : minutes;
         var secsStr = seconds < 10 ? '0' + seconds : seconds;
         
-        var finalStr = dayName + ', ' + monthName + ' ' + day + ', ' + year + ' • ' + (hours < 10 ? '0'+hours : hours) + ':' + minsStr + ':' + secsStr + ' ' + ampm;
+        var finalStr = dayName + ', ' + monthName + ' ' + day + ', ' + year + ' • ' + (hours < 10 ? '0'+hours : hours) + ':' + minsStr + ' ' + ampm;
         clockElement.innerHTML = finalStr;
     }
 }
