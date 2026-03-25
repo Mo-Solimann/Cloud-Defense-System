@@ -459,29 +459,24 @@ st.markdown(f"""
     .terminal-feed .info {{ color: {COLORS['accent']}; }}
     .terminal-feed .normal {{ color: #4A5568; }}
 
-    /* ── Classification Badge ──────────────────────────── */
-    @keyframes pulse-border {{
-        0%, 100% {{ box-shadow: inset 0 0 10px rgba(255,0,60,0.1), 0 0 5px rgba(255,0,60,0.2); border-color: rgba(255,0,60,0.3); }}
-        50% {{ box-shadow: inset 0 0 20px rgba(255,0,60,0.2), 0 0 10px rgba(255,0,60,0.5); border-color: rgba(255,0,60,0.8); }}
+    /* ── Cyberpunk Pharaonic Ops Banner ──────────────────────────── */
+    @keyframes pulse-border-gold {{
+        0%, 100% {{ box-shadow: inset 0 0 10px rgba(255,215,0,0.15), 0 0 5px rgba(255,215,0,0.3); border-color: rgba(255,215,0,0.4); }}
+        50% {{ box-shadow: inset 0 0 20px rgba(255,215,0,0.3), 0 0 12px rgba(255,215,0,0.6); border-color: rgba(255,215,0,0.9); }}
     }}
-    .classification-banner {{
-        background: linear-gradient(90deg, #0a0205 0%, #1a050a 50%, #0a0205 100%);
-        border: 1px solid rgba(255,0,60,0.5);
-        border-radius: 4px;
-        padding: 6px 16px;
-        text-align: center;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
-        font-weight: bold;
-        letter-spacing: 4px;
-        text-transform: uppercase;
-        color: {COLORS['critical']};
-        animation: pulse-border 3s infinite ease-in-out;
+    .pharaonic-ops-banner {{
+        background: linear-gradient(90deg, #1A1400 0%, #050505 50%, #1A1400 100%);
+        border: 1px solid rgba(255,215,0,0.6);
+        border-radius: 6px;
+        padding: 10px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: pulse-border-gold 3.5s infinite ease-in-out;
         position: relative;
-        text-shadow: 0 0 8px rgba(255,0,60,0.6);
         overflow: hidden;
     }}
-    .classification-banner::before {{
+    .pharaonic-ops-banner::before {{
         content: '';
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
@@ -489,10 +484,26 @@ st.markdown(f"""
             0deg,
             transparent,
             transparent 2px,
-            rgba(255, 0, 60, 0.05) 2px,
-            rgba(255, 0, 60, 0.05) 4px
+            rgba(255, 215, 0, 0.05) 2px,
+            rgba(255, 215, 0, 0.05) 4px
         );
         pointer-events: none;
+    }}
+    .ops-title {{
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1rem;
+        font-weight: bold;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        text-shadow: 0 0 6px rgba(255, 215, 0, 0.8), 0 0 12px rgba(255, 215, 0, 0.4);
+    }}
+    .ops-clock {{
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        color: #FFD700;
+        text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
     }}
 
     /* ── Expander ─────────────────────────────────────── */
@@ -808,29 +819,20 @@ if df.empty:
 
 # ── Command Center Header ────────────────────────────────────
 now = datetime.now()
-time_str = now.strftime(f"%a, %b {now.day}, %Y • %I:%M %p")
+time_str = now.strftime("%a, %b %d, %Y • %I:%M %p").replace(" 0", " ") # Remove leading zero from hour if any
 
-h_col1, h_col2 = st.columns([3, 1])
-with h_col1:
-    st.markdown('''
-        <div class="classification-banner">
-            <span style="opacity: 0.7;">▧</span> 
-            CLASSIFIED — EGYPTIAN NATIONAL CYBER DEFENSE SYSTEM 
-            <span style="opacity: 0.7;">▧</span>
+st.markdown(f'''
+    <div class="pharaonic-ops-banner">
+        <div class="ops-title">
+            <span style="color: #FFD700; opacity: 0.9; margin-right: 4px;">☥</span> 
+            NATIONAL CYBER OPS – EGYPTIAN CNI 
+            <span style="color: #FFD700; opacity: 0.9; margin-left: 4px;">☥</span>
         </div>
-        ''', unsafe_allow_html=True)
-with h_col2:
-    st.markdown(f"""
-        <div id="live-clock" style="text-align: right; float: right;
-                    background: {COLORS['bg_panel']};
-                    border: 1px solid {COLORS['border']};
-                    border-radius: 8px; padding: 6px 14px;
-                    font-family: 'Inter', sans-serif; font-size: 0.85rem;
-                    color: {COLORS['text_secondary']}; letter-spacing: 0.5px;
-                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+        <div id="live-clock" class="ops-clock">
             {time_str}
         </div>
-        """, unsafe_allow_html=True)
+    </div>
+    ''', unsafe_allow_html=True)
 st.markdown("<br>", unsafe_allow_html=True)
 
 # ── Sidebar ──────────────────────────────────────────────────
