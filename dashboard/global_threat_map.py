@@ -115,19 +115,24 @@ def render_global_threat_map(df, colors):
         top_origins = origin_counts.head(4)
         content = ""
         for country, count in top_origins.items():
-            content += f'<div style="display:flex; justify-content:space-between;"><span>🌍 {country}</span> <span style="color:#FF003C; font-weight:bold;">{count}</span></div>'
+            content += f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="display:flex; align-items:center;"><span class="material-symbols-outlined" style="font-size: 1rem; margin-right: 8px; color: #0088FF;">public</span>{country}</span> <span style="color:#FF003C; font-weight:bold;">{count}</span></div>'
         if not content:
             content = "No attack data available."
-        st.markdown(card_html.format(title="📡 Top Attack Origins", content=content), unsafe_allow_html=True)
+        
+        card_title = '<div style="display:flex; align-items:center;"><span class="material-symbols-outlined" style="margin-right:8px; font-size:1.1rem;">satellite_alt</span>TOP ATTACK ORIGINS</div>'
+        st.markdown(card_html.format(title=card_title, content=content), unsafe_allow_html=True)
             
     with col2:
         if "asset_type" in threats_df.columns:
             assets = threats_df["asset_type"].value_counts().head(4)
             content = ""
             for asset, count in assets.items():
-                content += f'<div style="display:flex; justify-content:space-between;"><span>🏢 {asset}</span> <span style="color:#FFA500; font-weight:bold;">{count}</span></div>'
+                content += f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="display:flex; align-items:center;"><span class="material-symbols-outlined" style="font-size: 1rem; margin-right: 8px; color: #FFA500;">domain</span>{asset}</span> <span style="color:#FFA500; font-weight:bold;">{count}</span></div>'
             if not content:
                 content = "No asset data available."
-            st.markdown(card_html.format(title="🎯 Most Targeted Assets", content=content), unsafe_allow_html=True)
+            
+            card_title = '<div style="display:flex; align-items:center;"><span class="material-symbols-outlined" style="margin-right:8px; font-size:1.1rem;">my_location</span>MOST TARGETED ASSETS</div>'
+            st.markdown(card_html.format(title=card_title, content=content), unsafe_allow_html=True)
         else:
-            st.markdown(card_html.format(title="🎯 Most Targeted Assets", content="Data unavailable"), unsafe_allow_html=True)
+            card_title = '<div style="display:flex; align-items:center;"><span class="material-symbols-outlined" style="margin-right:8px; font-size:1.1rem;">my_location</span>MOST TARGETED ASSETS</div>'
+            st.markdown(card_html.format(title=card_title, content="Data unavailable"), unsafe_allow_html=True)
