@@ -713,8 +713,11 @@ def load_data():
         if "lstm_anomaly_score" in new_events.columns:
             new_events["lstm_anomaly_score"] = (new_events["lstm_anomaly_score"] + np.random.normal(0, 0.05, num_new)).clip(0, 1)
 
-        # WIPE old logs and REPLACE with the fresh batch to banish duplicate buildup natively
-        st.session_state.live_logs_buffer = new_events.to_dict('records')
+        # APPEND fresh batch to buffer to continuously accumulate logs (70 after 70)
+        st.session_state.live_logs_buffer.extend(new_events.to_dict('records'))
+        # Cap at 15000 to prevent out-of-memory if run for days
+        if len(st.session_state.live_logs_buffer) > 15000:
+            st.session_state.live_logs_buffer = st.session_state.live_logs_buffer[-15000:]
         st.session_state.last_batch_time = now
         
     if st.session_state.live_logs_buffer:
