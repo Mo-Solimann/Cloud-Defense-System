@@ -559,6 +559,13 @@ st.markdown(f"""
         overflow: hidden !important;
         text-overflow: ellipsis !important;
     }}
+    /* Hide the trailing icons (dropdown arrow + clear all cross) in selectors to maximize space */
+    [data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div:last-child,
+    [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div:last-child {{
+        display: none !important;
+        width: 0 !important;
+        padding: 0 !important;
+    }}
 
     /* ── Sidebar Toggle — Sleek Circular Chevron ────────── */
     /* Target via parent containers that DO have data-testid */
