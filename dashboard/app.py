@@ -559,12 +559,14 @@ st.markdown(f"""
         overflow: hidden !important;
         text-overflow: ellipsis !important;
     }}
-    /* Hide the trailing icons (dropdown arrow + clear all cross) in selectors to maximize space */
-    [data-testid="stSidebar"] .stMultiSelect div[data-baseweb="select"] > div:last-child,
-    [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div:last-child {{
+    /* Hide the trailing icons safely without breaking the dropdown popover anchor */
+    [data-testid="stSidebar"] div[data-baseweb="select"] fieldset + div svg {{
         display: none !important;
-        width: 0 !important;
-        padding: 0 !important;
+    }}
+    [data-testid="stSidebar"] div[data-baseweb="select"] > div:last-child {{
+        opacity: 0 !important;
+        pointer-events: none !important;
+        width: 1px !important;
     }}
 
     /* ── Sidebar Toggle — Sleek Circular Chevron ────────── */
