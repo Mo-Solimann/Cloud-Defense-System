@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import pydeck as pdk
+import plotly.graph_objects as go
 
 # Coordinates for Egypt
 EGYPT_LAT = 26.8206
@@ -43,114 +43,57 @@ def render_global_threat_map(df, colors):
     # Assign origins based on source IP
     threats_df["origin_country"] = threats_df["source_ip"].apply(assign_origin_country)
     
-    arc_data = []
-    scatter_data = []
-
-    # Target Node (Egypt)
-    scatter_data.append({
-        "name": "EGYPT CNI (TARGET)",
-        "position": [EGYPT_LON, EGYPT_LAT],
-        "color": [0, 240, 255, 255],  # Cyan
-        "size": 350000,
-        "is_target": True
-    })
-
     origin_counts = threats_df["origin_country"].value_counts()
+    
+    lats = []
+    lons = []
+    sizes = []
+    texts = []
+
     for country, count in origin_counts.items():
         olat, olon = ORIGINS[country]
-        scatter_data.append({
-            "name": f"{country} (ACTIVE)",
-            "position": [olon, olat],
-            "color": [255, 0, 60, 220],  # Neon Red
-            "size": min(700000, 100000 + (count * 15000)),
-            "is_target": False
-        })
+        lats.append(olat)
+        lons.append(olon)
+        sizes.append(min(45, 12 + count * 3))
+        texts.append(f"{country} (ACTIVE)")
         
-    recent_threats = threats_df.tail(150)
-    for idx, row in recent_threats.iterrows():
-        country = row["origin_country"]
-        olat, olon = ORIGINS[country]
-        risk = row.get("risk_band", "MEDIUM")
-        color = COLOR_MAP_PDK.get(risk, [0, 240, 255, 200])
-        
-        # We add some minor visual jitter to coordinates so the arcs don't perfectly overlap
-        olat_j = olat + np.random.uniform(-1, 1)
-        olon_j = olon + np.random.uniform(-1, 1)
-        
-        arc_data.append({
-            "inbound": [olon_j, olat_j],
-            "outbound": [EGYPT_LON, EGYPT_LAT],
-            "color": color,
-            "width": 4 if risk == "CRITICAL" else 2
-        })
+    fig = go.Figure(data=go.Scattergeo(
+        lon = lons,
+        lat = lats,
+        text = texts,
+        mode = 'markers',
+        hoverinfo = 'text',
+        marker = dict(
+            size = sizes,
+            color = 'rgba(215, 40, 40, 0.65)',
+            line = dict(width=0)
+        )
+    ))
 
-    # Convert to DataFrames
-    arc_df = pd.DataFrame(arc_data) if arc_data else pd.DataFrame(columns=["inbound", "outbound", "color", "width"])
-    scatter_df = pd.DataFrame(scatter_data) if scatter_data else pd.DataFrame(columns=["name", "position", "color", "size", "is_target"])
-
-    # 1. 3D Beams (ArcLayer)
-    arc_layer = pdk.Layer(
-        "ArcLayer",
-        data=arc_df,
-        get_source_position="inbound",
-        get_target_position="outbound",
-        get_source_color="color",
-        get_target_color="[255, 0, 60, 255]", # Turns red as it hits Egypt
-        auto_highlight=True,
-        get_width="width",
-        width_scale=0.001,
-        width_min_pixels=1.5,
-        width_max_pixels=6,
-        pitch=50,
-        opacity=0.6,
-        great_circle=True
-    )
-    
-    # 2. Glowing Ground Nodes (ScatterplotLayer)
-    scatter_layer = pdk.Layer(
-        "ScatterplotLayer",
-        data=scatter_df,
-        get_position="position",
-        get_fill_color="color",
-        get_radius="size",
-        pickable=True,
-        opacity=0.4,
-        stroked=True,
-        get_line_color="[255, 255, 255, 120]",
-        line_width_min_pixels=1
-    )
-    
-    # 3. Solid Ground Cores
-    scatter_layer_core = pdk.Layer(
-        "ScatterplotLayer",
-        data=scatter_df,
-        get_position="position",
-        get_fill_color="color",
-        get_radius="size / 3",
-        pickable=False,
-        opacity=1.0,
-        stroked=False
+    fig.update_geos(
+        resolution=50,
+        showcoastlines=True, coastlinecolor="#040D15",
+        showland=True, landcolor="#153E5C",
+        showocean=True, oceancolor="#071424",
+        showlakes=True, lakecolor="#071424",
+        showcountries=True, countrycolor="#040D15",
+        projection_type="equirectangular",
+        lataxis_showgrid=False,
+        lonaxis_showgrid=False,
+        bgcolor="#071424"
     )
 
-    # Camera Viewpoint (Tilted 3D View)
-    view_state = pdk.ViewState(
-        latitude=35.0,
-        longitude=10.0,
-        zoom=1.4,
-        pitch=45,
-        bearing=10
-    )
-
-    r = pdk.Deck(
-        layers=[arc_layer, scatter_layer, scatter_layer_core],
-        initial_view_state=view_state,
-        map_style="mapbox://styles/mapbox/dark-v11",
-        tooltip={"text": "{name}"}
+    fig.update_layout(
+        margin={"r":0,"t":0,"l":0,"b":0},
+        paper_bgcolor="#071424",
+        plot_bgcolor="#071424",
+        height=450,
+        dragmode=False
     )
 
     # Render it
-    st.markdown('<div class="threat-map-container">', unsafe_allow_html=True)
-    st.pydeck_chart(r, use_container_width=True)
+    st.markdown('<div class="threat-map-container" style="border-radius: 8px; overflow: hidden;">', unsafe_allow_html=True)
+    st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
     st.markdown('</div>', unsafe_allow_html=True)
     
     # ─── 10) ADDITIONAL ANALYTICS PANEL ─────────────────────────
