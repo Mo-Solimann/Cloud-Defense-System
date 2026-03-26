@@ -790,10 +790,6 @@ def load_data():
     # Sort by time so recent events consistently appear at tail
     df = df.sort_values(by="eventTime")
     
-    # HARD CAP the DataFrame to optimize plotting rendering loops 
-    # to maintain extreme UI scrolling smoothness
-    df = df.tail(1500)
-    
     return df
 
 @st.cache_data(ttl=55)
