@@ -204,9 +204,9 @@ if not check_credentials():
     st.stop()
 
 # ═══════════════════════════════════════════════════════════════
-# AUTO-REFRESH — dashboard dynamically reloads/ticks every 3 seconds
+# AUTO-REFRESH — dashboard dynamically reloads/ticks every 5 seconds
 # ═══════════════════════════════════════════════════════════════
-st_autorefresh(interval=3000, key="live_refresh")
+st_autorefresh(interval=5000, key="live_refresh")
 
 # ═══════════════════════════════════════════════════════════════
 # DAILY LOG GENERATION — add 5 new logs per day automatically
@@ -239,6 +239,9 @@ st.markdown(f"""
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&display=swap');
 
     /* ── Base Theme ─────────────────────────────────── */
+    html, body, [data-testid="stAppViewContainer"], .main, .stApp {{
+        scroll-behavior: smooth !important;
+    }}
     .main {{ background-color: {COLORS['bg_primary']}; }}
     .stApp {{ background-color: {COLORS['bg_primary']}; }}
     section[data-testid="stSidebar"] {{ background-color: #080C10; border-right: 1px solid {COLORS['border']}; }}
@@ -264,6 +267,8 @@ st.markdown(f"""
         background-size: 40px 40px;
         pointer-events: none;
         z-index: 0;
+        transform: translateZ(0); /* Hardware acceleration */
+        will-change: transform;
     }}
 
     /* ── Typography ─────────────────────────────────── */
@@ -646,7 +651,10 @@ components.html("""
 <script>
 function replaceSidebarIcons() {
     var doc = window.parent.document;
-    doc.querySelectorAll('span').forEach(function(span) {
+    // VERY IMPORTANT: Target only the specific buttons instead of querying 5000+ spans on the page
+    // This stops the main thread from lagging during scrolling/DOM mutations.
+    var targets = doc.querySelectorAll('[data-testid="stSidebarCollapse"] span, [data-testid="stSidebarCollapsedControl"] span, [data-testid="collapsedControl"] span');
+    targets.forEach(function(span) {
         var text = span.textContent.trim();
         if (text === 'keyboard_double_arrow_left') {
             span.innerHTML = '‹';
@@ -687,7 +695,18 @@ function updateLiveClock() {
 replaceSidebarIcons();
 setInterval(updateLiveClock, 1000);
 updateLiveClock();
-var observer = new MutationObserver(function() { replaceSidebarIcons(); });
+
+// Debounce the mutation observer to 60fps to achieve completely smooth scrolling and prevent lag
+var updateQueued = false;
+var observer = new MutationObserver(function() { 
+    if (!updateQueued) {
+        updateQueued = true;
+        window.requestAnimationFrame(function() {
+            replaceSidebarIcons();
+            updateQueued = false;
+        });
+    }
+});
 observer.observe(window.parent.document.body, {childList: true, subtree: true});
 </script>
 """, height=0)
@@ -770,6 +789,10 @@ def load_data():
         
     # Sort by time so recent events consistently appear at tail
     df = df.sort_values(by="eventTime")
+    
+    # HARD CAP the DataFrame to optimize plotting rendering loops 
+    # to maintain extreme UI scrolling smoothness
+    df = df.tail(1500)
     
     return df
 
@@ -920,7 +943,7 @@ with st.sidebar:
         f'<div style="font-size:0.8rem; margin: 4px 0;">'
         f'<span style="color:{COLORS["text_secondary"]}">Auto-Refresh:</span> '
         f'<span style="color:{COLORS["success"]}; font-family: JetBrains Mono, monospace;">'
-        f'Every 3s</span></div>',
+        f'Every 5s</span></div>',
         unsafe_allow_html=True
     )
     st.markdown(f"**Events Analyzed:** {len(df):,}")
