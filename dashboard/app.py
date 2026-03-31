@@ -204,9 +204,9 @@ if not check_credentials():
     st.stop()
 
 # ═══════════════════════════════════════════════════════════════
-# AUTO-REFRESH — dashboard dynamically reloads/ticks every 5 seconds
+# AUTO-REFRESH — dashboard dynamically reloads/ticks every 30 seconds
 # ═══════════════════════════════════════════════════════════════
-st_autorefresh(interval=5000, limit=1000000, key="live_refresh")
+st_autorefresh(interval=30000, limit=1000000, key="live_refresh")
 
 # ═══════════════════════════════════════════════════════════════
 # DAILY LOG GENERATION — add 5 new logs per day automatically
@@ -948,7 +948,7 @@ with st.sidebar:
         f'<div style="font-size:0.8rem; margin: 4px 0;">'
         f'<span style="color:{COLORS["text_secondary"]}">Auto-Refresh:</span> '
         f'<span style="color:{COLORS["success"]}; font-family: JetBrains Mono, monospace;">'
-        f'Every 5s</span></div>',
+        f'Every 30s (Synced with Data Pipeline)</span></div>',
         unsafe_allow_html=True
     )
     st.markdown(f"**Events Analyzed:** {len(df):,}")
