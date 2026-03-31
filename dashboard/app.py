@@ -357,7 +357,8 @@ st.markdown(f"""
     .stTabs [data-baseweb="tab"]:nth-child(4) p::before {{ content: 'settings_suggest'; }}
     .stTabs [data-baseweb="tab"]:nth-child(5) p::before {{ content: 'local_fire_department'; }}
     .stTabs [data-baseweb="tab"]:nth-child(6) p::before {{ content: 'account_balance'; }}
-    .stTabs [data-baseweb="tab"]:nth-child(7) p::before {{ content: 'description'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(7) p::before {{ content: 'public'; }}
+    .stTabs [data-baseweb="tab"]:nth-child(8) p::before {{ content: 'description'; }}
 
     /* ── DataFrames & Charts ─────────────────────────── */
     .stDataFrame, [data-testid="stDataFrame"] {{
@@ -999,9 +1000,8 @@ st.markdown("---")
 # TABS
 # ═══════════════════════════════════════════════════════════════
 
-tab_map, tab_overview, tab_threats, tab_anomaly, tab_misconfig, tab_risk, tab_sovereignty, tab_reports = st.tabs([
-    "GLOBAL THREAT MAP", "OVERVIEW", "THREATS", "ANOMALIES",
-    "MISCONFIG", "RISK MATRIX", "SOVEREIGNTY", "REPORTS"
+tab_overview, tab_threats, tab_anomaly, tab_misconfig, tab_risk, tab_sovereignty, tab_map, tab_reports = st.tabs([
+    "OVERVIEW", "THREATS", "ANOMALIES", "MISCONFIG", "RISK MATRIX", "SOVEREIGNTY", "GLOBAL THREAT MAP", "REPORTS"
 ])
 
 # ─── TAB 0: GLOBAL THREAT MAP ────────────────────────────────
