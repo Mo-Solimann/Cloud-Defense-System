@@ -206,7 +206,7 @@ if not check_credentials():
 # ═══════════════════════════════════════════════════════════════
 # AUTO-REFRESH — dashboard dynamically reloads/ticks every 5 seconds
 # ═══════════════════════════════════════════════════════════════
-st_autorefresh(interval=5000, key="live_refresh")
+st_autorefresh(interval=5000, limit=1000000, key="live_refresh")
 
 # ═══════════════════════════════════════════════════════════════
 # DAILY LOG GENERATION — add 5 new logs per day automatically
@@ -649,6 +649,15 @@ st.markdown(f"""
 import streamlit.components.v1 as components
 components.html("""
 <script>
+// PREVENT MEMORY LEAKS FROM DETACHED IFRAMES:
+// Clean up any previously attached observer or interval on the parent window
+if (window.parent.sidebarObserver) {
+    window.parent.sidebarObserver.disconnect();
+}
+if (window.parent.clockInterval) {
+    clearInterval(window.parent.clockInterval);
+}
+
 function replaceSidebarIcons() {
     var doc = window.parent.document;
     // VERY IMPORTANT: Target only the specific buttons instead of querying 5000+ spans on the page
@@ -693,12 +702,12 @@ function updateLiveClock() {
     }
 }
 replaceSidebarIcons();
-setInterval(updateLiveClock, 1000);
+window.parent.clockInterval = setInterval(updateLiveClock, 1000);
 updateLiveClock();
 
 // Debounce the mutation observer to 60fps to achieve completely smooth scrolling and prevent lag
 var updateQueued = false;
-var observer = new MutationObserver(function() { 
+window.parent.sidebarObserver = new MutationObserver(function() { 
     if (!updateQueued) {
         updateQueued = true;
         window.requestAnimationFrame(function() {
@@ -707,7 +716,7 @@ var observer = new MutationObserver(function() {
         });
     }
 });
-observer.observe(window.parent.document.body, {childList: true, subtree: true});
+window.parent.sidebarObserver.observe(window.parent.document.body, {childList: true, subtree: true});
 </script>
 """, height=0)
 
